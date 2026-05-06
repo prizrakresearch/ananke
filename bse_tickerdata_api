@@ -1,0 +1,54 @@
+import requests
+import itertools
+import string
+import pandas as pd
+import time
+
+BASE = "https://api.bseindia.com/BseIndiaAPI/api/GetQuoteAllSearchDatabeta/w"
+
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Referer": "https://www.bseindia.com/"
+}
+
+all_rows = []
+
+chars = string.ascii_lowercase + string.digits
+
+def fetch(q):
+    try:
+        r = requests.get(
+            BASE,
+            params={"searchString": q},
+            headers=headers,
+            timeout=10
+        )
+
+        return r.json()
+
+    except Exception as e:
+        print(q, e)
+        return []
+
+# First pass: aa, ab, ac...
+for a, b in itertools.product(chars, repeat=2):
+
+    q = a + b
+
+    data = fetch(q)
+
+    print(q, len(data))
+
+    all_rows.extend(data)
+
+    time.sleep(0.25)
+
+df = pd.DataFrame(all_rows)
+
+df = df.drop_duplicates(
+    subset=["strSricpCode"]
+)
+
+print(df.shape)
+
+df.to_csv("bse_master_dump.csv", index=False)

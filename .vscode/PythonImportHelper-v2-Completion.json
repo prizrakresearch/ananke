@@ -1,0 +1,74 @@
+[
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_segment",
+        "kind": 2,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "def fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,\n        \"status\": \"Active\"\n    }\n    print(f\"Fetching: {segment}\")\n    r = requests.get(\n        BASE_URL,",
+        "detail": "get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "get_bse_securities_master",
+        "kind": 2,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "def get_bse_securities_master(save_output=False):\n    all_dfs = []\n    for segment in SEGMENTS:\n        df = fetch_segment(segment)\n        df[\"source_segment\"] = segment\n        all_dfs.append(df)\n    # Merge\n    combined_df = pd.concat(\n        all_dfs,\n        ignore_index=True",
+        "detail": "get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_URL",
+        "kind": 5,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w\"\nSEGMENTS = [\"Equity\", \"EQT0\"] #BSE api call uses []\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",",
+        "detail": "get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "SEGMENTS",
+        "kind": 5,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "SEGMENTS = [\"Equity\", \"EQT0\"] #BSE api call uses []\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",",
+        "detail": "get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,",
+        "detail": "get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "df",
+        "kind": 5,
+        "importPath": "get_tickers",
+        "description": "get_tickers",
+        "peekOfCode": "df = get_bse_securities_master(save_output=True)\nprint(df.head())",
+        "detail": "get_tickers",
+        "documentation": {}
+    }
+]
