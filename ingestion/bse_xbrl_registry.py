@@ -86,11 +86,11 @@ def fetch_registry(company_code):
         
         # UID Creation
         if report_type in ["AR", "HY"]:
-            UID = f"{report_type}-{report_scope[:1].upper()}-{fy}"
+            UID = f"{company_code}-{report_type}-{report_scope[:1].upper()}-{fy}"
         elif report_type == "QR":
-            UID = f"{quarterly}-{report_scope[:1].upper()}-{fy}"
+            UID = f"{company_code}-{quarterly}-{report_scope[:1].upper()}-{fy}"
         else:
-            UID = f"UK-{report_scope[:1].upper()}-{fy}"
+            UID = f"{company_code}-UK-{report_scope[:1].upper()}-{fy}"
         
         # Link Collapsing into single item
         link = row.get("stand_xbrl_link") or row.get("conso_xbrl_link")
@@ -106,9 +106,10 @@ def fetch_registry(company_code):
             "Filing_Date_Time": filing_formatted
         })
 
-    final = json.dumps(processed, indent=2)
-    print("\n".join(final.splitlines()[:100]))
-    
     return pd.DataFrame(processed)
 
-i = fetch_registry(500325)
+
+if __name__ == "__main__":
+    import json
+    df = fetch_registry(500325)
+    print(json.dumps(df.to_dict(orient="records"), indent=2))

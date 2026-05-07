@@ -13,8 +13,6 @@ def smart_search(search_string, segment_filter=1):
         "searchString": search_string
     }
     
-    print(f"Searching for: {search_string}")
-    
     r = requests.get(
         BASE_URL,
         params=params,
@@ -51,8 +49,6 @@ def return_code(search_string):
         "searchString": search_string
     }
     
-    print(f"Searching for: {search_string}")
-    
     r = requests.get(
         BASE_URL,
         params=params,
@@ -67,12 +63,6 @@ def return_code(search_string):
     for item in data:
         item_id = item.get("ID")
         if isinstance(item_id, str) and item_id.strip().upper() == search_id:
-            code = item.get("scripcode")
-            print(f"Exact ID match found: {item_id} -> {code}")
+            code = item.get("scripcode")            
             return code
-
-    print("No exact ID match found; returning smart search results.")
     return smart_search(search_string)
-
-
-print(return_code("RELIANCE"))

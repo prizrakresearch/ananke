@@ -18,15 +18,6 @@
         "documentation": {}
     },
     {
-        "label": "os",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "os",
-        "description": "os",
-        "detail": "os",
-        "documentation": {}
-    },
-    {
         "label": "json",
         "kind": 6,
         "isExtraImport": true,
@@ -41,6 +32,172 @@
         "description": "datetime",
         "isExtraImport": true,
         "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "argparse",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "argparse",
+        "description": "argparse",
+        "detail": "argparse",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "field",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "return_code",
+        "importPath": "ingestion.bse_smart_search",
+        "description": "ingestion.bse_smart_search",
+        "isExtraImport": true,
+        "detail": "ingestion.bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "InputConfig",
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "isExtraImport": true,
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "PeriodBound",
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "isExtraImport": true,
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "parse_args",
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "isExtraImport": true,
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
+        "documentation": {}
+    },
+    {
+        "label": "xml.etree.ElementTree",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "xml.etree.ElementTree",
+        "description": "xml.etree.ElementTree",
+        "detail": "xml.etree.ElementTree",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_registry",
+        "importPath": "ingestion.bse_xbrl_registry",
+        "description": "ingestion.bse_xbrl_registry",
+        "isExtraImport": true,
+        "detail": "ingestion.bse_xbrl_registry",
+        "documentation": {}
+    },
+    {
+        "label": "apply_filters",
+        "importPath": "ingestion.registry_filter",
+        "description": "ingestion.registry_filter",
+        "isExtraImport": true,
+        "detail": "ingestion.registry_filter",
+        "documentation": {}
+    },
+    {
+        "label": "download",
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "isExtraImport": true,
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "xbrl_output_dir",
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "isExtraImport": true,
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "print_summary",
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "isExtraImport": true,
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "process_all",
+        "importPath": "ingestion.xbrl_parser",
+        "description": "ingestion.xbrl_parser",
+        "isExtraImport": true,
+        "detail": "ingestion.xbrl_parser",
+        "documentation": {}
+    },
+    {
+        "label": "process_all",
+        "importPath": "ingestion.xbrl_processor",
+        "description": "ingestion.xbrl_processor",
+        "isExtraImport": true,
+        "detail": "ingestion.xbrl_processor",
         "documentation": {}
     },
     {
@@ -98,6 +255,240 @@
         "documentation": {}
     },
     {
+        "label": "smart_search",
+        "kind": 2,
+        "importPath": "ingestion.bse_smart_search",
+        "description": "ingestion.bse_smart_search",
+        "peekOfCode": "def smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30\n    )",
+        "detail": "ingestion.bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "return_code",
+        "kind": 2,
+        "importPath": "ingestion.bse_smart_search",
+        "description": "ingestion.bse_smart_search",
+        "peekOfCode": "def return_code(search_string):\n    params = {\n        \"searchString\": search_string\n    }\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30\n    )",
+        "detail": "ingestion.bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_URL",
+        "kind": 5,
+        "importPath": "ingestion.bse_smart_search",
+        "description": "ingestion.bse_smart_search",
+        "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListScripSmartSearch_ng/w\"\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }",
+        "detail": "ingestion.bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "ingestion.bse_smart_search",
+        "description": "ingestion.bse_smart_search",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    r = requests.get(",
+        "detail": "ingestion.bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_registry",
+        "kind": 2,
+        "importPath": "ingestion.bse_xbrl_registry",
+        "description": "ingestion.bse_xbrl_registry",
+        "peekOfCode": "def fetch_registry(company_code):\n    session = requests.Session()\n    session.get(\n        \"https://www.bseindia.com/\",\n        headers=HEADERS\n        )\n    r = session.get(\n        \"https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w\",\n        params={\"scrip_cd\": company_code},\n        headers=HEADERS,        ",
+        "detail": "ingestion.bse_xbrl_registry",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "ingestion.bse_xbrl_registry",
+        "description": "ingestion.bse_xbrl_registry",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Accept\": \"application/json, text/plain, */*\",\n    \"Referer\": \"https://www.bseindia.com/\",\n}\ndef fetch_registry(company_code):\n    session = requests.Session()\n    session.get(\n        \"https://www.bseindia.com/\",\n        headers=HEADERS",
+        "detail": "ingestion.bse_xbrl_registry",
+        "documentation": {}
+    },
+    {
+        "label": "xbrl_output_dir",
+        "kind": 2,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "def xbrl_output_dir(symbol: str) -> str:\n    \"\"\"Returns ~/Documents/financials/XBRLs/<symbol>/raw\"\"\"\n    return os.path.join(FILINGS_ROOT, symbol, \"raw\")\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}\nMANIFEST_FILE = \"manifest.csv\"",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "download",
+        "kind": 2,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "def download(df: pd.DataFrame, output_dir: str, registry_df: pd.DataFrame = None, symbol: str = \"\") -> dict:\n    \"\"\"\n    Download all XBRL files in the filtered DataFrame.\n    - Tracks filename → link in manifest.csv to detect link changes across runs.\n    - If a file exists and its link matches the manifest → skip.\n    - If a file exists but the link differs → save as [!Duplicate]<filename> and warn.\n    Returns {\"saved\": [...], \"skipped\": [...], \"failed\": [...], \"duplicates\": [...]}.\n    \"\"\"\n    os.makedirs(output_dir, exist_ok=True)\n    if registry_df is not None:",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "print_summary",
+        "kind": 2,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "def print_summary(result: dict, symbol: str, output_dir: str) -> None:\n    \"\"\"Print download summary and duplicate warnings.\"\"\"\n    duplicates = result.get(\"duplicates\", [])\n    print(f\"\\n{'─' * 50}\")\n    print(f\"  Downloaded : {len(result['saved'])}\")\n    print(f\"  Skipped    : {len(result['skipped'])}  (already existed, link unchanged)\")\n    print(f\"  Failed     : {len(result['failed'])}\")\n    if duplicates:\n        print(f\"  Duplicates : {len(duplicates)}  ⚠️  link changed — verify contents!\")\n    print(f\"{'─' * 50}\")",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "FILINGS_ROOT",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "FILINGS_ROOT = os.path.expanduser(\"~/Documents/financials/XBRLs\")\ndef xbrl_output_dir(symbol: str) -> str:\n    \"\"\"Returns ~/Documents/financials/XBRLs/<symbol>/raw\"\"\"\n    return os.path.join(FILINGS_ROOT, symbol, \"raw\")\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}\nMANIFEST_FILE = \"manifest.csv\"\ndef _fetch_file(link: str, dest: str) -> bool:\n    r = requests.get(f\"{BSE_BASE}{link}\", headers=HEADERS, timeout=30)\n    if r.status_code == 200:",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "MANIFEST_FILE",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "MANIFEST_FILE = \"manifest.csv\"\ndef _fetch_file(link: str, dest: str) -> bool:\n    r = requests.get(f\"{BSE_BASE}{link}\", headers=HEADERS, timeout=30)\n    if r.status_code == 200:\n        with open(dest, \"wb\") as f:\n            f.write(r.content)\n        return True\n    return False\ndef _save_registry(registry_df: pd.DataFrame, output_dir: str, symbol: str) -> None:\n    \"\"\"Save the full XBRL registry for a scrip as a CSV mapping file.\"\"\"",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "PeriodBound",
+        "kind": 6,
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "peekOfCode": "class PeriodBound:\n    fy: str                     # API-style \"2023-2024\"\n    quarter: Optional[str]      # \"Q1\"–\"Q4\" or None (= all quarters)\n    def __str__(self):\n        return f\"{self.fy}{'/' + self.quarter if self.quarter else ''}\"\n@dataclass\nclass InputConfig:\n    symbol: str\n    scrip_code: str\n    period_start: PeriodBound",
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "InputConfig",
+        "kind": 6,
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "peekOfCode": "class InputConfig:\n    symbol: str\n    scrip_code: str\n    period_start: PeriodBound\n    period_end: PeriodBound\n    filing_type: str            # \"annual\" | \"quarterly\" | \"both\"\n    scope: str                  # \"standalone\" | \"consolidated\" | \"both\"\n    statements: list[str]       # [\"IS\", \"BS\", \"CF\"] — empty means all\n# Period parsing: Parse 'YYYY' or 'YYYYQn' into a PeriodBound.\n#Year N maps to FY (N-1)–N, e.g.: ",
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "build_parser",
+        "kind": 2,
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "peekOfCode": "def build_parser() -> argparse.ArgumentParser:\n    p = argparse.ArgumentParser(\n        prog=\"bse-xbrl\",\n        description=\"Download BSE XBRL filings for a company.\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=__doc__,\n    )\n    # Mandatory\n    src = p.add_mutually_exclusive_group(required=True)\n    src.add_argument(\"--symbol\", metavar=\"TICKER\", help=\"BSE ticker symbol, e.g. RELIANCE.\")",
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "parse_args",
+        "kind": 2,
+        "importPath": "ingestion.input",
+        "description": "ingestion.input",
+        "peekOfCode": "def parse_args(argv=None) -> InputConfig:\n    parser = build_parser()\n    args = parser.parse_args(argv)\n    period_start, period_end = args.period\n    if args.symbol:\n        symbol = args.symbol.upper()\n        scrip_code = _resolve_symbol(symbol)\n    else:\n        symbol = f\"BSE_{args.code}\"\n        scrip_code = str(args.code)",
+        "detail": "ingestion.input",
+        "documentation": {}
+    },
+    {
+        "label": "apply_filters",
+        "kind": 2,
+        "importPath": "ingestion.registry_filter",
+        "description": "ingestion.registry_filter",
+        "peekOfCode": "def apply_filters(df: pd.DataFrame, cfg: InputConfig) -> pd.DataFrame:\n    \"\"\"\n    Filter the registry DataFrame according to InputConfig.\n    Expected DataFrame columns (from bse_xbrl_registry.fetch_registry):\n        Year, Report Type, Quarterly, Scope, Link, Filing_Date_Time, Item\n    \"\"\"\n    df = df.copy()\n    start = cfg.period_start\n    end   = cfg.period_end\n    # Step 1: year range",
+        "detail": "ingestion.registry_filter",
+        "documentation": {}
+    },
+    {
+        "label": "QUARTER_ORDER",
+        "kind": 5,
+        "importPath": "ingestion.registry_filter",
+        "description": "ingestion.registry_filter",
+        "peekOfCode": "QUARTER_ORDER = {\"Q1\": 1, \"Q2\": 2, \"Q3\": 3, \"Q4\": 4}\n# Helpers\ndef _fy_label(fy_string: str) -> str:\n    \"\"\"'2023-2024' → 'FY24'\"\"\"\n    return \"FY\" + fy_string[-2:]\ndef _fy_range(start: PeriodBound, end: PeriodBound) -> list[str]:\n    \"\"\"Return every FY label between start and end inclusive.\n    e.g. start.fy='2023-2024', end.fy='2025-2026' → ['FY24', 'FY25', 'FY26']\n    \"\"\"\n    start_num = int(start.fy[-2:])",
+        "detail": "ingestion.registry_filter",
+        "documentation": {}
+    },
+    {
+        "label": "parse_xbrl",
+        "kind": 2,
+        "importPath": "ingestion.xbrl_parser",
+        "description": "ingestion.xbrl_parser",
+        "peekOfCode": "def parse_xbrl(xml_path: str) -> pd.DataFrame:\n    \"\"\"\n    Parse a single XBRL XML file into a flat DataFrame.\n    Returns columns:\n        element, value, context_id, period_type, start_date, end_date, instant_date\n    \"\"\"\n    tree = ET.parse(xml_path)\n    root = tree.getroot()\n    contexts = _parse_contexts(root)\n    rows = []",
+        "detail": "ingestion.xbrl_parser",
+        "documentation": {}
+    },
+    {
+        "label": "process_all",
+        "kind": 2,
+        "importPath": "ingestion.xbrl_parser",
+        "description": "ingestion.xbrl_parser",
+        "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Parse all .xml files in raw_dir:\n      - Save a CSV with the same stem in raw_dir\n      - Move the XML into raw_dir/Raw XMLs/\n    Returns list of CSV paths written.\n    \"\"\"\n    xml_dest = os.path.join(raw_dir, RAW_XML_SUBDIR)\n    csv_dest = os.path.join(raw_dir, UNPROCESSED_DIR)\n    os.makedirs(xml_dest, exist_ok=True)",
+        "detail": "ingestion.xbrl_parser",
+        "documentation": {}
+    },
+    {
+        "label": "NS_XBRLDI",
+        "kind": 5,
+        "importPath": "ingestion.xbrl_parser",
+        "description": "ingestion.xbrl_parser",
+        "peekOfCode": "NS_XBRLDI = \"http://xbrl.org/2006/xbrldi\"\nRAW_XML_SUBDIR  = \"Raw XMLs\"\nUNPROCESSED_DIR = \"unprocessed\"\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):",
+        "detail": "ingestion.xbrl_parser",
+        "documentation": {}
+    },
+    {
+        "label": "UNPROCESSED_DIR",
+        "kind": 5,
+        "importPath": "ingestion.xbrl_parser",
+        "description": "ingestion.xbrl_parser",
+        "peekOfCode": "UNPROCESSED_DIR = \"unprocessed\"\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):\n        cid    = ctx.get(\"id\")\n        period = ctx.find(f\"{{{NS_XBRLI}}}period\")",
+        "detail": "ingestion.xbrl_parser",
+        "documentation": {}
+    },
+    {
+        "label": "process_csv",
+        "kind": 2,
+        "importPath": "ingestion.xbrl_processor",
+        "description": "ingestion.xbrl_processor",
+        "peekOfCode": "def process_csv(csv_path: str, processed_dir: str) -> str:\n    \"\"\"\n    Process a single unprocessed CSV and write it to processed_dir.\n    Added columns (prepended):\n        scrip_code, report_type, scope, fy, period_label\n    Returns the output path.\n    \"\"\"\n    fname = os.path.basename(csv_path)\n    meta  = _parse_filename(fname)\n    df = pd.read_csv(csv_path)",
+        "detail": "ingestion.xbrl_processor",
+        "documentation": {}
+    },
+    {
+        "label": "process_all",
+        "kind": 2,
+        "importPath": "ingestion.xbrl_processor",
+        "description": "ingestion.xbrl_processor",
+        "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Process all CSVs in raw_dir/unprocessed/ → raw_dir/processed/\n    Returns list of processed CSV paths written.\n    \"\"\"\n    unprocessed_dir = os.path.join(raw_dir, UNPROCESSED_DIR)\n    processed_dir   = os.path.join(raw_dir, PROCESSED_DIR)\n    os.makedirs(processed_dir, exist_ok=True)\n    csv_files = sorted([\n        f for f in os.listdir(unprocessed_dir)",
+        "detail": "ingestion.xbrl_processor",
+        "documentation": {}
+    },
+    {
+        "label": "UNPROCESSED_DIR",
+        "kind": 5,
+        "importPath": "ingestion.xbrl_processor",
+        "description": "ingestion.xbrl_processor",
+        "peekOfCode": "UNPROCESSED_DIR = \"unprocessed\"\n# Filename parsing\n_SCOPE_MAP = {\"S\": \"Standalone\", \"C\": \"Consolidated\"}\ndef _parse_filename(fname: str) -> dict:\n    \"\"\"\n    '500325-AR-S-FY26_unprocessed.csv'  → {scrip_code, report_type:'AR', scope:'Standalone', fy:'FY26'}\n    '500325-Q4-C-FY25_unprocessed.csv'  → {scrip_code, report_type:'Q4', scope:'Consolidated', fy:'FY25'}\n    \"\"\"\n    stem  = os.path.splitext(fname)[0]                  # strip .csv\n    stem  = stem.removesuffix(\"_unprocessed\")           # strip suffix",
+        "detail": "ingestion.xbrl_processor",
+        "documentation": {}
+    },
+    {
+        "label": "_SCOPE_MAP",
+        "kind": 5,
+        "importPath": "ingestion.xbrl_processor",
+        "description": "ingestion.xbrl_processor",
+        "peekOfCode": "_SCOPE_MAP = {\"S\": \"Standalone\", \"C\": \"Consolidated\"}\ndef _parse_filename(fname: str) -> dict:\n    \"\"\"\n    '500325-AR-S-FY26_unprocessed.csv'  → {scrip_code, report_type:'AR', scope:'Standalone', fy:'FY26'}\n    '500325-Q4-C-FY25_unprocessed.csv'  → {scrip_code, report_type:'Q4', scope:'Consolidated', fy:'FY25'}\n    \"\"\"\n    stem  = os.path.splitext(fname)[0]                  # strip .csv\n    stem  = stem.removesuffix(\"_unprocessed\")           # strip suffix\n    parts = stem.split(\"-\")\n    if len(parts) < 4:",
+        "detail": "ingestion.xbrl_processor",
+        "documentation": {}
+    },
+    {
         "label": "fetch_segment",
         "kind": 2,
         "importPath": "bse_securities_master",
@@ -152,102 +543,12 @@
         "documentation": {}
     },
     {
-        "label": "smart_search",
+        "label": "run",
         "kind": 2,
-        "importPath": "bse_smart_search",
-        "description": "bse_smart_search",
-        "peekOfCode": "def smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30",
-        "detail": "bse_smart_search",
-        "documentation": {}
-    },
-    {
-        "label": "return_code",
-        "kind": 2,
-        "importPath": "bse_smart_search",
-        "description": "bse_smart_search",
-        "peekOfCode": "def return_code(search_string):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30",
-        "detail": "bse_smart_search",
-        "documentation": {}
-    },
-    {
-        "label": "BASE_URL",
-        "kind": 5,
-        "importPath": "bse_smart_search",
-        "description": "bse_smart_search",
-        "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListScripSmartSearch_ng/w\"\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }",
-        "detail": "bse_smart_search",
-        "documentation": {}
-    },
-    {
-        "label": "HEADERS",
-        "kind": 5,
-        "importPath": "bse_smart_search",
-        "description": "bse_smart_search",
-        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")",
-        "detail": "bse_smart_search",
-        "documentation": {}
-    },
-    {
-        "label": "fetch_registry",
-        "kind": 2,
-        "importPath": "bse_xbrl_registry",
-        "description": "bse_xbrl_registry",
-        "peekOfCode": "def fetch_registry(company_code):\n    session = requests.Session()\n    session.get(\n        \"https://www.bseindia.com/\",\n        headers=HEADERS\n        )\n    r = session.get(\n        \"https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w\",\n        params={\"scrip_cd\": company_code},\n        headers=HEADERS,        ",
-        "detail": "bse_xbrl_registry",
-        "documentation": {}
-    },
-    {
-        "label": "HEADERS",
-        "kind": 5,
-        "importPath": "bse_xbrl_registry",
-        "description": "bse_xbrl_registry",
-        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Accept\": \"application/json, text/plain, */*\",\n    \"Referer\": \"https://www.bseindia.com/\",\n}\ndef fetch_registry(company_code):\n    session = requests.Session()\n    session.get(\n        \"https://www.bseindia.com/\",\n        headers=HEADERS",
-        "detail": "bse_xbrl_registry",
-        "documentation": {}
-    },
-    {
-        "label": "i",
-        "kind": 5,
-        "importPath": "bse_xbrl_registry",
-        "description": "bse_xbrl_registry",
-        "peekOfCode": "i = fetch_registry(500325)",
-        "detail": "bse_xbrl_registry",
-        "documentation": {}
-    },
-    {
-        "label": "headers",
-        "kind": 5,
-        "importPath": "sdsd",
-        "description": "sdsd",
-        "peekOfCode": "headers = {\n    'accept': 'application/json, text/plain, */*',\n    'accept-language': 'en-GB,en-US;q=0.9,en;q=0.8',\n    'origin': 'https://www.bseindia.com',\n    'priority': 'u=1, i',\n    'referer': 'https://www.bseindia.com/',\n    'sec-ch-ua': '\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"',\n    'sec-ch-ua-mobile': '?1',\n    'sec-ch-ua-platform': '\"Android\"',\n    'sec-fetch-dest': 'empty',",
-        "detail": "sdsd",
-        "documentation": {}
-    },
-    {
-        "label": "params",
-        "kind": 5,
-        "importPath": "sdsd",
-        "description": "sdsd",
-        "peekOfCode": "params = {\n    'scrip_cd': '500325',\n}\nresponse = requests.get('https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w', params=params, headers=headers)\nprint(response.status_code)\ndata = response.json()\nprint(len(data[\"Table\"]))\nprint(json.dumps(data[\"Table\"][:5], indent=2))",
-        "detail": "sdsd",
-        "documentation": {}
-    },
-    {
-        "label": "response",
-        "kind": 5,
-        "importPath": "sdsd",
-        "description": "sdsd",
-        "peekOfCode": "response = requests.get('https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w', params=params, headers=headers)\nprint(response.status_code)\ndata = response.json()\nprint(len(data[\"Table\"]))\nprint(json.dumps(data[\"Table\"][:5], indent=2))",
-        "detail": "sdsd",
-        "documentation": {}
-    },
-    {
-        "label": "data",
-        "kind": 5,
-        "importPath": "sdsd",
-        "description": "sdsd",
-        "peekOfCode": "data = response.json()\nprint(len(data[\"Table\"]))\nprint(json.dumps(data[\"Table\"][:5], indent=2))",
-        "detail": "sdsd",
+        "importPath": "pipeline",
+        "description": "pipeline",
+        "peekOfCode": "def run(argv=None):\n    # 1. Parse CLI input\n    cfg = parse_args(argv)\n    print(f\"\\n{'─' * 50}\")\n    print(f\"  Symbol      : {cfg.symbol} ({cfg.scrip_code})\")\n    print(f\"  Period      : {cfg.period_start}  →  {cfg.period_end}\")\n    print(f\"  Filing type : {cfg.filing_type}\")\n    print(f\"  Scope       : {cfg.scope}\")\n    print(f\"  Statements  : {cfg.statements}\")\n    print(f\"{'─' * 50}\\n\")",
+        "detail": "pipeline",
         "documentation": {}
     }
 ]
