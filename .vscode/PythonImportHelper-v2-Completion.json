@@ -178,5 +178,68 @@
         "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")",
         "detail": "bse_smart_search",
         "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Accept\": \"application/json, text/plain, */*\",\n    \"Referer\": \"https://www.bseindia.com/\",\n}\nr = requests.get(\n    \"https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w\",\n    params={\"scrip_cd\": \"500325\"},\n    headers=HEADERS,\n    timeout=15,",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "r",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "r = requests.get(\n    \"https://api.bseindia.com/BseIndiaAPI/api/Result_Arch_ng/w\",\n    params={\"scrip_cd\": \"500325\"},\n    headers=HEADERS,\n    timeout=15,\n)\nr.raise_for_status()\ndata = r.json()\n#print(data)\nrows = data[\"Table\"]",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "data",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "data = r.json()\n#print(data)\nrows = data[\"Table\"]\noutput_fields = [\n    \"Year\",\n    \"Quarter\",\n    \"qtr\",\n    \"stand_xbrl_link\",\n    \"conso_xbrl_link\",\n    \"Filing_Date_Time\",",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "rows",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "rows = data[\"Table\"]\noutput_fields = [\n    \"Year\",\n    \"Quarter\",\n    \"qtr\",\n    \"stand_xbrl_link\",\n    \"conso_xbrl_link\",\n    \"Filing_Date_Time\",\n    \"Fld_QuarterName\"\n]",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "output_fields",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "output_fields = [\n    \"Year\",\n    \"Quarter\",\n    \"qtr\",\n    \"stand_xbrl_link\",\n    \"conso_xbrl_link\",\n    \"Filing_Date_Time\",\n    \"Fld_QuarterName\"\n]\nfiltered = [",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "filtered",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "filtered = [\n    {k: row.get(k) for k in output_fields}\n    for row in rows\n]\npretty = json.dumps(filtered, indent=2)\nprint(\"\\n\".join(pretty.splitlines()[:200]))",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
+    },
+    {
+        "label": "pretty",
+        "kind": 5,
+        "importPath": "bse_xbrl_downloader",
+        "description": "bse_xbrl_downloader",
+        "peekOfCode": "pretty = json.dumps(filtered, indent=2)\nprint(\"\\n\".join(pretty.splitlines()[:200]))",
+        "detail": "bse_xbrl_downloader",
+        "documentation": {}
     }
 ]
