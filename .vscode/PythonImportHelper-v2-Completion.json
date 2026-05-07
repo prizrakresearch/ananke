@@ -1002,7 +1002,7 @@
         "kind": 2,
         "importPath": "processing.stitcher",
         "description": "processing.stitcher",
-        "peekOfCode": "def stitch(raw_dir: str, symbol: str) -> list[str]:\n    \"\"\"\n    Concatenate, deduplicate, resolve canonical periods, and pivot processed\n    CSVs into 4 wide tables:\n        AR_Standalone | AR_Consolidated | QR_Standalone | QR_Consolidated\n    Rows = line items (elements), Columns = filing periods (one per filing).\n    Saves each to <symbol_dir>/<symbol>_<split>.csv.\n    Returns list of output paths written.\n    \"\"\"\n    processed_dir = os.path.join(raw_dir, PROCESSED_DIR)",
+        "peekOfCode": "def stitch(raw_dir: str, symbol: str, statements: list[str] | str = \"all\") -> list[str]:\n    \"\"\"\n    Concatenate, deduplicate, resolve canonical periods, and pivot processed\n    CSVs into 4 wide tables:\n        AR_Standalone | AR_Consolidated | QR_Standalone | QR_Consolidated\n    statements: \"all\" (default) or a list subset of [\"IS\", \"BS\", \"CF\"].\n    When not \"all\", only rows for the requested statements are included in each\n    output file.  XBRL files always bundle all statements — this filter applies\n    at the stitching stage only and does not affect what is downloaded.\n    Rows = line items (elements), Columns = filing periods (one per filing).",
         "detail": "processing.stitcher",
         "documentation": {}
     },
@@ -1011,7 +1011,7 @@
         "kind": 5,
         "importPath": "processing.stitcher",
         "description": "processing.stitcher",
-        "peekOfCode": "PROCESSED_DIR = \"processed\"\n_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n# Group order for Output 1 (ordered) — existing group names\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,",
+        "peekOfCode": "PROCESSED_DIR = \"processed\"\n_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,",
         "detail": "processing.stitcher",
         "documentation": {}
     },
@@ -1020,7 +1020,7 @@
         "kind": 5,
         "importPath": "processing.stitcher",
         "description": "processing.stitcher",
-        "peekOfCode": "_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n# Group order for Output 1 (ordered) — existing group names\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,",
+        "peekOfCode": "_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,\n    \"FinancingActivities\": 22, \"CashReconciliation\": 23,",
         "detail": "processing.stitcher",
         "documentation": {}
     },
@@ -1029,7 +1029,7 @@
         "kind": 5,
         "importPath": "processing.stitcher",
         "description": "processing.stitcher",
-        "peekOfCode": "_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,\n    \"FinancingActivities\": 22, \"CashReconciliation\": 23,\n    \"Other\": 99,\n}\n# Group order for Output 2 (structured) — template-aligned group names",
+        "peekOfCode": "_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,\n    \"FinancingActivities\": 22, \"CashReconciliation\": 23,\n    \"Other\": 99,\n}\n# Template-aligned group order (BSE XBRL HTML viewer layout) — kept for reference",
         "detail": "processing.stitcher",
         "documentation": {}
     },

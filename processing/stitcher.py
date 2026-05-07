@@ -49,7 +49,6 @@ _INDEX_COLS    = ["scrip_code", "scope", "fy", "report_type", "period_label"]
 
 _STMT_ORDER  = {"IS": 0, "BS": 1, "CF": 2}
 
-# Group order for Output 1 (ordered) — existing group names
 _GROUP_ORDER = {
     "Income": 0, "Expenses": 1, "ProfitCascade": 2, "OCI": 3,
     "ShareCapital": 4, "EPS": 5, "Ratios": 6,
@@ -60,7 +59,7 @@ _GROUP_ORDER = {
     "Other": 99,
 }
 
-# Group order for Output 2 (structured) — template-aligned group names
+# Template-aligned group order (BSE XBRL HTML viewer layout) — kept for reference
 _TEMPLATE_GROUP_ORDER = {
     "Income": 0, "Expenses": 1, "Profit": 2, "Attribution": 3, "OCI": 4,
     "ShareCapital": 5, "EPS": 6, "Ratios": 7,
@@ -141,10 +140,8 @@ def _element_sort_key(elem: str, group_order: dict = _GROUP_ORDER) -> tuple:
     entry = TAXONOMY_MAP.get(elem)
     if entry:
         s, g, _ = entry
-        # For structured output, resolve group via TEMPLATE_GROUP first
-        resolved_g = TEMPLATE_GROUP.get(elem, g) if group_order is _TEMPLATE_GROUP_ORDER else g
         pos = PRESENTATION_ORDER.get(elem, 999)
-        return (_STMT_ORDER.get(s, 99), group_order.get(resolved_g, 99), pos, elem)
+        return (_STMT_ORDER.get(s, 99), group_order.get(g, 99), pos, elem)
     return (99, 99, 999, elem)
 
 
@@ -411,10 +408,8 @@ def _pivot(df: pd.DataFrame, group_order: dict = _GROUP_ORDER, unmapped: pd.Data
     """
     Pivot long df → wide (elements × periods), ordered and metadata-tagged.
 
-    group_order controls which group dict is used for sorting and the group
-    column label:
-      _GROUP_ORDER          → Output 1 (ordered)    — existing group names
-      _TEMPLATE_GROUP_ORDER → Output 2 (structured) — template-aligned names
+    group_order controls row ordering and group assignment.  Pass
+    _TEMPLATE_GROUP_ORDER to use BSE-template-aligned group names instead.
 
     unmapped: long-format rows whose statement == "unmapped".  When provided,
     these are aggregated into one catch-all "Other" row per statement and
@@ -473,11 +468,16 @@ def _pivot(df: pd.DataFrame, group_order: dict = _GROUP_ORDER, unmapped: pd.Data
 
 # Main
 
-def stitch(raw_dir: str, symbol: str) -> list[str]:
+def stitch(raw_dir: str, symbol: str, statements: list[str] | str = "all") -> list[str]:
     """
     Concatenate, deduplicate, resolve canonical periods, and pivot processed
     CSVs into 4 wide tables:
         AR_Standalone | AR_Consolidated | QR_Standalone | QR_Consolidated
+
+    statements: "all" (default) or a list subset of ["IS", "BS", "CF"].
+    When not "all", only rows for the requested statements are included in each
+    output file.  XBRL files always bundle all statements — this filter applies
+    at the stitching stage only and does not affect what is downloaded.
 
     Rows = line items (elements), Columns = filing periods (one per filing).
     Saves each to <symbol_dir>/<symbol>_<split>.csv.
@@ -522,12 +522,7 @@ def stitch(raw_dir: str, symbol: str) -> list[str]:
     financial = _resolve_canonical(financial)
     print(f"  After canonical : {len(financial)}\n")
 
-    # 5. Split into 4 cuts × 2 output variants and pivot each
-    OUTPUTS = [
-        ("ordered",     _GROUP_ORDER),           # correct order, existing group names
-        ("structured",  _TEMPLATE_GROUP_ORDER),  # correct order + template group names
-    ]
-
+    # 5. Split into 4 cuts and pivot each
     written = []
     for split_name, criteria in _SPLITS.items():
         scope = criteria["scope"]
@@ -543,18 +538,25 @@ def stitch(raw_dir: str, symbol: str) -> list[str]:
         subset          = financial[mask]
         unmapped_subset = unmapped[unmapped_mask]
 
+        # Apply statement filter if not "all"
+        if statements != "all":
+            stmt_set        = set(statements)
+            subset          = subset[subset["statement"].isin(stmt_set)]
+            unmapped_subset = unmapped_subset[
+                unmapped_subset["element"].map(_infer_stmt).isin(stmt_set)
+            ]
+
         if subset.empty:
             print(f"  [{split_name}]  no data — skipped")
             continue
 
-        for suffix, group_order in OUTPUTS:
-            wide      = _pivot(subset, group_order=group_order, unmapped=unmapped_subset)
-            drop_cols = [c for c in ("statement", "group", "is_subtotal", "is_header") if c in wide.columns]
-            wide.drop(columns=drop_cols, inplace=True)
-            out_path = os.path.join(symbol_dir, f"{symbol}_{split_name}_{suffix}.csv")
-            wide.to_csv(out_path, index=False)
-            print(f"  [{split_name}][{suffix}]  {wide.shape[0]} elements × {wide.shape[1]} cols  →  {os.path.basename(out_path)}")
-            written.append(out_path)
+        wide      = _pivot(subset, unmapped=unmapped_subset)
+        drop_cols = [c for c in ("statement", "group", "is_subtotal", "is_header") if c in wide.columns]
+        wide.drop(columns=drop_cols, inplace=True)
+        out_path = os.path.join(symbol_dir, f"{symbol}_{split_name}.csv")
+        wide.to_csv(out_path, index=False)
+        print(f"  [{split_name}]  {wide.shape[0]} rows × {wide.shape[1]} cols  →  {os.path.basename(out_path)}")
+        written.append(out_path)
 
     return written
 

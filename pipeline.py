@@ -65,9 +65,9 @@ def run(argv=None):
     filter_all(out_dir)
     print()
 
-    # 9. Stitch all processed CSVs → <symbol>_stitched.csv
+    # 9. Stitch all processed CSVs → <symbol>_<split>.csv
     print("Stitching...\n")
-    stitch(out_dir, cfg.symbol)
+    stitch(out_dir, cfg.symbol, statements=cfg.statements)
     print()
 
 
