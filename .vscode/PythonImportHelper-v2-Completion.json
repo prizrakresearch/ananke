@@ -18,57 +18,165 @@
         "documentation": {}
     },
     {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
         "label": "fetch_segment",
         "kind": 2,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "def fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,\n        \"status\": \"Active\"\n    }\n    print(f\"Fetching: {segment}\")\n    r = requests.get(\n        BASE_URL,",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "documentation": {}
     },
     {
         "label": "get_bse_securities_master",
         "kind": 2,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "def get_bse_securities_master(save_output=False):\n    all_dfs = []\n    for segment in SEGMENTS:\n        df = fetch_segment(segment)\n        df[\"source_segment\"] = segment\n        all_dfs.append(df)\n    # Merge\n    combined_df = pd.concat(\n        all_dfs,\n        ignore_index=True",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "documentation": {}
     },
     {
         "label": "BASE_URL",
         "kind": 5,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w\"\nSEGMENTS = [\"Equity\", \"EQT0\"] #BSE api call uses []\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "documentation": {}
     },
     {
         "label": "SEGMENTS",
         "kind": 5,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "SEGMENTS = [\"Equity\", \"EQT0\"] #BSE api call uses []\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "documentation": {}
     },
     {
         "label": "HEADERS",
         "kind": 5,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "documentation": {}
     },
     {
         "label": "df",
         "kind": 5,
-        "importPath": "get_tickers",
-        "description": "get_tickers",
+        "importPath": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "description": ".claude.worktrees.sharp-sinoussi.get_tickers",
         "peekOfCode": "df = get_bse_securities_master(save_output=True)\nprint(df.head())",
-        "detail": "get_tickers",
+        "detail": ".claude.worktrees.sharp-sinoussi.get_tickers",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_segment",
+        "kind": 2,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "def fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,\n        \"status\": \"Active\"\n    }\n    print(f\"Fetching: {segment}\")\n    r = requests.get(\n        BASE_URL,",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "get_bse_securities_master",
+        "kind": 2,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "def get_bse_securities_master(save_output=False, output_path=\"artifacts/bse_securities_master.csv\"):\n    all_dfs = []\n    for segment in SEGMENTS:\n        df = fetch_segment(segment)\n        df[\"source_segment\"] = segment\n        all_dfs.append(df)\n    # Merge\n    combined_df = pd.concat(\n        all_dfs,\n        ignore_index=True",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_URL",
+        "kind": 5,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListofScripData/w\"\nSEGMENTS = [\"Equity\", \"EQT0\"]\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "SEGMENTS",
+        "kind": 5,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "SEGMENTS = [\"Equity\", \"EQT0\"]\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef fetch_segment(segment):\n    params = {\n        \"Group\": \"\",\n        \"Scripcode\": \"\",\n        \"segment\": segment,",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "df",
+        "kind": 5,
+        "importPath": "bse_securities_master",
+        "description": "bse_securities_master",
+        "peekOfCode": "df = get_bse_securities_master(save_output=True)\nprint(df.head())",
+        "detail": "bse_securities_master",
+        "documentation": {}
+    },
+    {
+        "label": "smart_search",
+        "kind": 2,
+        "importPath": "bse_smart_search",
+        "description": "bse_smart_search",
+        "peekOfCode": "def smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30",
+        "detail": "bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "return_code",
+        "kind": 2,
+        "importPath": "bse_smart_search",
+        "description": "bse_smart_search",
+        "peekOfCode": "def return_code(search_string):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")\n    r = requests.get(\n        BASE_URL,\n        params=params,\n        headers=HEADERS,\n        timeout=30",
+        "detail": "bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_URL",
+        "kind": 5,
+        "importPath": "bse_smart_search",
+        "description": "bse_smart_search",
+        "peekOfCode": "BASE_URL = \"https://api.bseindia.com/BseIndiaAPI/api/ListScripSmartSearch_ng/w\"\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }",
+        "detail": "bse_smart_search",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "bse_smart_search",
+        "description": "bse_smart_search",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0\",\n    \"Referer\": \"https://www.bseindia.com/\",\n    \"Accept\": \"application/json\"\n}\ndef smart_search(search_string, segment_filter=1):\n    params = {\n        \"searchString\": search_string\n    }\n    print(f\"Searching for: {search_string}\")",
+        "detail": "bse_smart_search",
         "documentation": {}
     }
 ]
