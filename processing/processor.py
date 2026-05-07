@@ -26,7 +26,7 @@ PRE_PROCESSED_DIR = "pre-processed"
 PROCESSED_DIR     = "processed"
 
 
-# ── Filters ───────────────────────────────────────────────────────────────────
+# Filters
 
 def _filter_ar_periods(df: pd.DataFrame, fname: str) -> pd.DataFrame:
     """
@@ -48,7 +48,7 @@ def _filter_ar_periods(df: pd.DataFrame, fname: str) -> pd.DataFrame:
     return df[~drop_mask].reset_index(drop=True)
 
 
-# ── Taxonomy tagging ──────────────────────────────────────────────────────────
+# Taxonomy tagging
 
 def _tag_taxonomy(df: pd.DataFrame, fname: str) -> pd.DataFrame:
     """
@@ -63,7 +63,7 @@ def _tag_taxonomy(df: pd.DataFrame, fname: str) -> pd.DataFrame:
     return df
 
 
-# ── Pipeline ──────────────────────────────────────────────────────────────────
+# Pipeline
 
 _FILTERS = [
     _filter_ar_periods,
@@ -77,7 +77,7 @@ def _apply_filters(df: pd.DataFrame, fname: str) -> pd.DataFrame:
     return df
 
 
-# ── Batch processor ───────────────────────────────────────────────────────────
+# Batch processor
 
 def process_all(raw_dir: str) -> list[str]:
     """
@@ -122,7 +122,7 @@ def process_all(raw_dir: str) -> list[str]:
     return written
 
 
-# ── Dev test ──────────────────────────────────────────────────────────────────
+# Dev test
 
 if __name__ == "__main__":
     import sys

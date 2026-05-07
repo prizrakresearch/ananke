@@ -35,8 +35,8 @@ HEADERS = {
 MANIFEST_FILE = "manifest.csv"
 
 # Randomised delay between downloads: uniform [MIN, MAX] seconds
-_DELAY_MIN = 2.0
-_DELAY_MAX = 5.0
+_DELAY_MIN = 0.5
+_DELAY_MAX = 3.0
 
 
 # XBRL mandate: BSE required XBRL filings from July 1, 2017.

@@ -72,7 +72,7 @@ def _label_periods(df: pd.DataFrame, report_type: str) -> pd.Series:
     """
     labels = pd.Series("other", index=df.index, dtype=str)
 
-    # Duration───
+    # Duration
     dur_mask = df["period_type"] == "duration"
     if dur_mask.any():
         dur_df = df.loc[dur_mask].copy()
@@ -128,7 +128,7 @@ def _label_periods(df: pd.DataFrame, report_type: str) -> pd.Series:
                 else:
                     labels[idx] = "other_duration"
 
-    # Instant────
+    # Instant
     inst_mask = df["period_type"] == "instant"
     if inst_mask.any():
         inst_df = df.loc[inst_mask].copy()
@@ -146,7 +146,7 @@ def _label_periods(df: pd.DataFrame, report_type: str) -> pd.Series:
     return labels
 
 
-# Single-file processor ─────────────────────────────────────────────────────
+# Single-file processor
 
 def process_csv(csv_path: str, processed_dir: str) -> str:
     """
@@ -179,7 +179,7 @@ def process_csv(csv_path: str, processed_dir: str) -> str:
     return out_path
 
 
-# Batch processor─
+# Batch processor
 
 def process_all(raw_dir: str) -> list[str]:
     """
@@ -223,7 +223,7 @@ def process_all(raw_dir: str) -> list[str]:
     return written
 
 
-# Dev test────────
+# Dev test
 
 if __name__ == "__main__":
     import sys

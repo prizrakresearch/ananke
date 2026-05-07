@@ -39,7 +39,7 @@ import os
 import re
 import pandas as pd
 
-from processing.taxonomy_map import TAXONOMY_MAP
+from processing.taxonomy_map import TAXONOMY_MAP, PRESENTATION_ORDER, TEMPLATE_GROUP, DISPLAY_LABEL
 
 PROCESSED_DIR = "processed"
 
@@ -48,6 +48,8 @@ _PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')
 _INDEX_COLS    = ["scrip_code", "scope", "fy", "report_type", "period_label"]
 
 _STMT_ORDER  = {"IS": 0, "BS": 1, "CF": 2}
+
+# Group order for Output 1 (ordered) — existing group names
 _GROUP_ORDER = {
     "Income": 0, "Expenses": 1, "ProfitCascade": 2, "OCI": 3,
     "ShareCapital": 4, "EPS": 5, "Ratios": 6,
@@ -55,6 +57,42 @@ _GROUP_ORDER = {
     "NoncurrentLiabilities": 13, "CurrentLiabilities": 14,
     "OperatingActivities": 20, "InvestingActivities": 21,
     "FinancingActivities": 22, "CashReconciliation": 23,
+    "Other": 99,
+}
+
+# Group order for Output 2 (structured) — template-aligned group names
+_TEMPLATE_GROUP_ORDER = {
+    "Income": 0, "Expenses": 1, "Profit": 2, "Attribution": 3, "OCI": 4,
+    "ShareCapital": 5, "EPS": 6, "Ratios": 7,
+    "NoncurrentAssets": 10, "CurrentAssets": 11, "BSTotal": 12, "Equity": 13,
+    "NoncurrentLiabilities": 14, "CurrentLiabilities": 15,
+    "OperatingActivities": 20, "InvestingActivities": 21,
+    "FinancingActivities": 22, "CashReconciliation": 23,
+    "Other": 99,
+}
+
+# Human-readable section header labels for each group
+_GROUP_LABELS = {
+    "Income":                 "Income",
+    "Expenses":               "Expenses",
+    "ProfitCascade":          "Profit & Tax",
+    "Profit":                 "Profit & Tax",
+    "Attribution":            "Attribution",
+    "OCI":                    "Other Comprehensive Income",
+    "ShareCapital":           "Share Capital & Reserves",
+    "EPS":                    "Earnings Per Share",
+    "Ratios":                 "Financial Ratios",
+    "NoncurrentAssets":       "Non-Current Assets",
+    "CurrentAssets":          "Current Assets",
+    "BSTotal":                "Totals",
+    "Equity":                 "Equity",
+    "NoncurrentLiabilities":  "Non-Current Liabilities",
+    "CurrentLiabilities":     "Current Liabilities",
+    "OperatingActivities":    "Cash Flow from Operating Activities",
+    "InvestingActivities":    "Cash Flow from Investing Activities",
+    "FinancingActivities":    "Cash Flow from Financing Activities",
+    "CashReconciliation":     "Net Cash Flow",
+    "Other":                  "Other (Unmapped)",
 }
 
 _PERIOD_ORDER = {
@@ -79,7 +117,7 @@ _CANONICAL = {
 }
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# Helpers
 
 def _is_plain(ctx: str) -> bool:
     return bool(_PLAIN_CTX.match(str(ctx)))
@@ -96,12 +134,18 @@ def _col_key(col_label: str) -> tuple:
     return (fy_num, _QTR_ORDER.get(rtype, 99))
 
 
-def _element_sort_key(elem: str) -> tuple:
+def _element_sort_key(elem: str, group_order: dict = _GROUP_ORDER) -> tuple:
+    if elem in _SYNTHETIC_SORT:
+        s, g, pos = _SYNTHETIC_SORT[elem]
+        return (_STMT_ORDER.get(s, 99), group_order.get(g, 99), pos, elem)
     entry = TAXONOMY_MAP.get(elem)
     if entry:
         s, g, _ = entry
-        return (_STMT_ORDER.get(s, 99), _GROUP_ORDER.get(g, 99), elem)
-    return (99, 99, elem)
+        # For structured output, resolve group via TEMPLATE_GROUP first
+        resolved_g = TEMPLATE_GROUP.get(elem, g) if group_order is _TEMPLATE_GROUP_ORDER else g
+        pos = PRESENTATION_ORDER.get(elem, 999)
+        return (_STMT_ORDER.get(s, 99), group_order.get(resolved_g, 99), pos, elem)
+    return (99, 99, 999, elem)
 
 
 def _dedup(df: pd.DataFrame) -> pd.DataFrame:
@@ -160,8 +204,224 @@ _SPLITS = {
 }
 
 
-def _pivot(df: pd.DataFrame) -> pd.DataFrame:
-    """Pivot long df → wide (elements × periods), ordered and metadata-tagged."""
+_STMT_LABELS = {
+    "IS": "Income Statement",
+    "BS": "Balance Sheet",
+    "CF": "Cash Flow Statement",
+}
+
+_EXCLUDED_GROUPS = {"Ratios"}
+
+# Groups that get 1 blank row before their header
+_GROUP_SPACER_1 = {
+    "Expenses", "ProfitCascade", "Profit", "EPS",
+    "CurrentAssets", "Equity", "NoncurrentLiabilities", "CurrentLiabilities",
+    "InvestingActivities", "FinancingActivities", "Other",
+}
+
+# Groups that get 2 blank rows before their header
+_GROUP_SPACER_2: set = set()
+
+# Statement inference: CF keywords checked first, then BS, else IS default
+_CF_KEYWORDS = ("cashflow", "classifiedas",)
+_BS_KEYWORDS = ("asset", "liabilit", "equity", "borrowing", "receivable", "payable", "inventor",)
+
+
+def _infer_stmt(element: str) -> str:
+    e = element.lower()
+    if any(k in e for k in _CF_KEYWORDS):
+        return "CF"
+    if any(k in e for k in _BS_KEYWORDS):
+        return "BS"
+    return "IS"
+
+
+# Synthetic element names for Other catch-all rows (one per statement)
+_OTHER_ELEM = {"IS": "OtherUnmappedIS", "BS": "OtherUnmappedBS", "CF": "OtherUnmappedCF"}
+
+# Reverse map used by _element_sort_key and _inject_headers
+_SYNTHETIC_SORT: dict[str, tuple[str, str, int]] = {
+    "BasicSharesOutstanding":   ("IS", "EPS",   48),
+    "DilutedSharesOutstanding": ("IS", "EPS",   49),
+    "OtherUnmappedIS":          ("IS", "Other",  0),
+    "OtherUnmappedBS":          ("BS", "Other",  0),
+    "OtherUnmappedCF":          ("CF", "Other",  0),
+}
+
+# Display labels for synthetic Other rows (checked before DISPLAY_LABEL)
+_OTHER_DISPLAY = {
+    "OtherUnmappedIS": "Other / Unclassified",
+    "OtherUnmappedBS": "Other / Unclassified",
+    "OtherUnmappedCF": "Other / Unclassified",
+}
+
+
+def _inject_headers(wide: pd.DataFrame) -> pd.DataFrame:
+    """
+    - Drops Ratios and EPS rows (can't be crore-scaled alongside P&L figures).
+    - Inserts a statement header row + 3 blank spacer rows before each new statement.
+    - Inserts a group header row before each new group within a statement.
+    - Inserts 1 blank row before most group headers and 2 blank rows before
+      Non-Current Assets and Cash Flow from Operating Activities.
+    """
+    period_cols = [c for c in wide.columns if c not in ("element", "statement", "group")]
+
+    wide = wide.copy()
+    wide.insert(3, "is_subtotal",
+                wide["element"].map(lambda e: TAXONOMY_MAP.get(e, (None, None, False))[2]))
+
+    # Drop excluded groups
+    wide = wide[~wide["group"].isin(_EXCLUDED_GROUPS)].reset_index(drop=True)
+
+    def _blank(label, stmt, grp):
+        row = {"element": label, "statement": stmt, "group": grp, "is_subtotal": None}
+        row.update({c: None for c in period_cols})
+        return row
+
+    rows = []
+    prev_stmt  = None
+    prev_group = None
+
+    for _, row in wide.iterrows():
+        stmt  = row["statement"]
+        group = row["group"]
+
+        if stmt != prev_stmt:
+            # 3 blank spacer rows between statements (skip before the very first)
+            if prev_stmt is not None:
+                for _ in range(3):
+                    rows.append(_blank("", stmt, group))
+            # Statement header
+            rows.append(_blank(_STMT_LABELS.get(stmt, stmt), stmt, group))
+            prev_stmt  = stmt
+            prev_group = None
+
+        if group != prev_group:
+            # Blank spacer rows before group header
+            n_blanks = 2 if group in _GROUP_SPACER_2 else (1 if group in _GROUP_SPACER_1 else 0)
+            for _ in range(n_blanks):
+                rows.append(_blank("", stmt, group))
+            # Group header
+            label = _GROUP_LABELS.get(group, group)
+            rows.append(_blank(label, stmt, group))
+            prev_group = group
+
+        d = row.to_dict()
+        d["element"] = _OTHER_DISPLAY.get(d["element"], DISPLAY_LABEL.get(d["element"], d["element"]))
+        rows.append(d)
+
+    result = pd.DataFrame(rows, columns=["element", "statement", "group", "is_subtotal"] + period_cols)
+    return result.reset_index(drop=True)
+
+
+def _append_share_counts(wide: pd.DataFrame, period_cols: list) -> pd.DataFrame:
+    """
+    Append two computed rows at the end of the EPS section:
+        BasicSharesOutstanding   = ProfitLossForPeriod / BasicEPS  (continuing + discontinued)
+        DilutedSharesOutstanding = ProfitLossForPeriod / DilutedEPS
+
+    Values are in number of shares (raw rupee profit ÷ rupees-per-share).
+    Rows are inserted directly after the last EPS row.
+    """
+    _PAT  = "ProfitLossForPeriod"
+    _BEPS = "BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations"
+    _DEPS = "DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations"
+
+    def _get_row(elem):
+        mask = wide["element"] == elem
+        if mask.any():
+            return wide.loc[mask, period_cols].iloc[0]
+        return None
+
+    pat  = _get_row(_PAT)
+    beps = _get_row(_BEPS)
+    deps = _get_row(_DEPS)
+
+    if pat is None or (beps is None and deps is None):
+        return wide
+
+    new_rows = []
+    for label, eps_row in [("BasicSharesOutstanding", beps), ("DilutedSharesOutstanding", deps)]:
+        if eps_row is None:
+            continue
+        pat_num  = pd.to_numeric(pat,     errors="coerce")
+        eps_num  = pd.to_numeric(eps_row, errors="coerce")
+        shares   = (pat_num / eps_num).where(eps_num != 0)
+        row_data = {"element": label, "statement": "IS", "group": "EPS"}
+        row_data.update(shares.to_dict())
+        new_rows.append(row_data)
+
+    if not new_rows:
+        return wide
+
+    # Find insertion point: after last EPS row
+    eps_mask = wide["group"] == "EPS"
+    if eps_mask.any():
+        insert_after = eps_mask[eps_mask].index[-1]
+        top    = wide.iloc[:insert_after + 1]
+        bottom = wide.iloc[insert_after + 1:]
+        new_df = pd.DataFrame(new_rows, columns=wide.columns)
+        wide   = pd.concat([top, new_df, bottom], ignore_index=True)
+    else:
+        wide = pd.concat([wide, pd.DataFrame(new_rows, columns=wide.columns)], ignore_index=True)
+
+    return wide
+
+
+def _build_other_rows(unmapped: pd.DataFrame, period_cols: list[str]) -> pd.DataFrame:
+    """
+    Aggregate unmapped elements into one catch-all row per statement.
+
+    For each element, statement is inferred from its name (CF > BS > IS).
+    Canonical period selection is then applied using that inferred statement
+    so the value chosen matches the period kept for mapped rows in the same
+    statement.  Numeric values are summed per (statement, period column).
+
+    Returns rows with columns [element, statement, group, *period_cols] —
+    one row per statement that has at least one non-null unmapped value.
+    """
+    if unmapped.empty:
+        return pd.DataFrame(columns=["element", "statement", "group"] + period_cols)
+
+    df = unmapped.copy()
+    df["statement"] = df["element"].map(_infer_stmt)
+    df = _resolve_canonical(df)
+    df["_col"] = df.apply(_col_label, axis=1)
+    df["_val"] = pd.to_numeric(df["value"], errors="coerce")
+
+    rows = []
+    for stmt, stmt_df in df.groupby("statement"):
+        if stmt not in _OTHER_ELEM:
+            continue
+        agg = stmt_df.groupby("_col")["_val"].sum()
+        row = {"element": _OTHER_ELEM[stmt], "statement": stmt, "group": "Other"}
+        for col in period_cols:
+            v = agg.get(col)
+            row[col] = None if (v is None or pd.isna(v)) else v
+        if all(row.get(c) is None for c in period_cols):
+            continue
+        rows.append(row)
+
+    if not rows:
+        return pd.DataFrame(columns=["element", "statement", "group"] + period_cols)
+    return pd.DataFrame(rows, columns=["element", "statement", "group"] + period_cols)
+
+
+def _pivot(df: pd.DataFrame, group_order: dict = _GROUP_ORDER, unmapped: pd.DataFrame | None = None) -> pd.DataFrame:
+    """
+    Pivot long df → wide (elements × periods), ordered and metadata-tagged.
+
+    group_order controls which group dict is used for sorting and the group
+    column label:
+      _GROUP_ORDER          → Output 1 (ordered)    — existing group names
+      _TEMPLATE_GROUP_ORDER → Output 2 (structured) — template-aligned names
+
+    unmapped: long-format rows whose statement == "unmapped".  When provided,
+    these are aggregated into one catch-all "Other" row per statement and
+    appended at the end of each statement's section.
+    """
+    use_template = group_order is _TEMPLATE_GROUP_ORDER
+
     df = df.copy()
     df["_col"] = df.apply(_col_label, axis=1)
 
@@ -176,9 +436,15 @@ def _pivot(df: pd.DataFrame) -> pd.DataFrame:
 
     ordered_cols = sorted(wide.columns, key=_col_key)
     wide = wide[ordered_cols]
-    wide = wide.loc[sorted(wide.index, key=_element_sort_key)]
+    wide = wide.loc[sorted(wide.index, key=lambda e: _element_sort_key(e, group_order))]
 
-    wide.insert(0, "group",     wide.index.map(lambda e: TAXONOMY_MAP.get(e, (None, None, None))[1]))
+    def _group_label(e):
+        entry = TAXONOMY_MAP.get(e, (None, None, None))
+        if use_template:
+            return TEMPLATE_GROUP.get(e, entry[1])
+        return entry[1]
+
+    wide.insert(0, "group",     wide.index.map(_group_label))
     wide.insert(0, "statement", wide.index.map(lambda e: TAXONOMY_MAP.get(e, (None, None, None))[0]))
     wide = wide.reset_index()
 
@@ -186,10 +452,26 @@ def _pivot(df: pd.DataFrame) -> pd.DataFrame:
     period_cols = [c for c in wide.columns if c not in ("element", "statement", "group")]
     wide = wide.dropna(subset=period_cols, how="all").reset_index(drop=True)
 
+    # Append derived share-count rows
+    wide = _append_share_counts(wide, period_cols)
+
+    # Append Other (unmapped) aggregate rows
+    if unmapped is not None and not unmapped.empty:
+        other_df = _build_other_rows(unmapped, period_cols)
+        if not other_df.empty:
+            wide = pd.concat([wide, other_df], ignore_index=True)
+
+    # Re-sort all rows — _element_sort_key handles synthetic rows via _SYNTHETIC_SORT
+    wide = wide.loc[sorted(wide.index, key=lambda i: _element_sort_key(wide.at[i, "element"], group_order))]
+    wide = wide.reset_index(drop=True)
+
+    # Inject section headers and is_subtotal column
+    wide = _inject_headers(wide)
+
     return wide
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
+# Main
 
 def stitch(raw_dir: str, symbol: str) -> list[str]:
     """
@@ -214,7 +496,7 @@ def stitch(raw_dir: str, symbol: str) -> list[str]:
         print("  No processed CSVs found to stitch.")
         return []
 
-    # ── 1. Load & concatenate ─────────────────────────────────────────────────
+    # 1. Load & concatenate ───────
     frames = []
     for fname in csv_files:
         frames.append(pd.read_csv(os.path.join(processed_dir, fname)))
@@ -223,44 +505,61 @@ def stitch(raw_dir: str, symbol: str) -> list[str]:
     long_df = pd.concat(frames, ignore_index=True)
     print(f"\n  Total long rows : {len(long_df)}")
 
-    # ── 2. Keep only mapped financial rows ────────────────────────────────────
+    # 2. Separate mapped financial rows from unmapped
     financial = long_df[long_df["statement"] != "unmapped"].copy()
+    unmapped  = long_df[long_df["statement"] == "unmapped"].copy()
     print(f"  Financial rows  : {len(financial)}")
+    print(f"  Unmapped rows   : {len(unmapped)}")
 
-    # ── 3. Deduplicate (aggregate context > sub-item breakdown) ───────────────
+    # 3. Deduplicate (aggregate context > sub-item breakdown)
     financial = _dedup(financial)
-    print(f"  After dedup     : {len(financial)}")
+    unmapped  = _dedup(unmapped)
+    print(f"  After dedup     : {len(financial)}  (financial)  {len(unmapped)}  (unmapped)")
 
-    # ── 4. Resolve canonical period per element × statement × filing ──────────
+    # 4. Resolve canonical period for mapped rows
+    # (canonical resolution for unmapped is deferred to _build_other_rows,
+    #  which infers statement per element before applying _CANONICAL)
     financial = _resolve_canonical(financial)
     print(f"  After canonical : {len(financial)}\n")
 
-    # ── 5. Split into 4 cuts and pivot each ───────────────────────────────────
+    # 5. Split into 4 cuts × 2 output variants and pivot each
+    OUTPUTS = [
+        ("ordered",     _GROUP_ORDER),           # correct order, existing group names
+        ("structured",  _TEMPLATE_GROUP_ORDER),  # correct order + template group names
+    ]
+
     written = []
     for split_name, criteria in _SPLITS.items():
         scope = criteria["scope"]
         rtype = criteria["report_type"]
 
         if rtype == "AR":
-            mask = (financial["scope"] == scope) & (financial["report_type"] == "AR")
+            mask          = (financial["scope"] == scope) & (financial["report_type"] == "AR")
+            unmapped_mask = (unmapped["scope"]   == scope) & (unmapped["report_type"]  == "AR")
         else:
-            mask = (financial["scope"] == scope) & (financial["report_type"].isin(_QR_TYPES))
+            mask          = (financial["scope"] == scope) & (financial["report_type"].isin(_QR_TYPES))
+            unmapped_mask = (unmapped["scope"]   == scope) & (unmapped["report_type"].isin(_QR_TYPES))
 
-        subset = financial[mask]
+        subset          = financial[mask]
+        unmapped_subset = unmapped[unmapped_mask]
+
         if subset.empty:
             print(f"  [{split_name}]  no data — skipped")
             continue
 
-        wide = _pivot(subset)
-        out_path = os.path.join(symbol_dir, f"{symbol}_{split_name}.csv")
-        wide.to_csv(out_path, index=False)
-        print(f"  [{split_name}]  {wide.shape[0]} elements × {wide.shape[1]} cols  →  {out_path}")
-        written.append(out_path)
+        for suffix, group_order in OUTPUTS:
+            wide      = _pivot(subset, group_order=group_order, unmapped=unmapped_subset)
+            drop_cols = [c for c in ("statement", "group", "is_subtotal", "is_header") if c in wide.columns]
+            wide.drop(columns=drop_cols, inplace=True)
+            out_path = os.path.join(symbol_dir, f"{symbol}_{split_name}_{suffix}.csv")
+            wide.to_csv(out_path, index=False)
+            print(f"  [{split_name}][{suffix}]  {wide.shape[0]} elements × {wide.shape[1]} cols  →  {os.path.basename(out_path)}")
+            written.append(out_path)
 
     return written
 
 
-# ── Dev test ──────────────────────────────────────────────────────────────────
+# Dev test
 
 if __name__ == "__main__":
     import sys
