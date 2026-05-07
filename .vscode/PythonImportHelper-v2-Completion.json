@@ -44,6 +44,24 @@
         "documentation": {}
     },
     {
+        "label": "random",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "random",
+        "description": "random",
+        "detail": "random",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
         "label": "argparse",
         "kind": 6,
         "isExtraImport": true,
@@ -127,12 +145,19 @@
         "documentation": {}
     },
     {
-        "label": "shutil",
-        "kind": 6,
+        "label": "TAXONOMY_MAP",
+        "importPath": "processing.taxonomy_map",
+        "description": "processing.taxonomy_map",
         "isExtraImport": true,
-        "importPath": "shutil",
-        "description": "shutil",
-        "detail": "shutil",
+        "detail": "processing.taxonomy_map",
+        "documentation": {}
+    },
+    {
+        "label": "TAXONOMY_MAP",
+        "importPath": "processing.taxonomy_map",
+        "description": "processing.taxonomy_map",
+        "isExtraImport": true,
+        "detail": "processing.taxonomy_map",
         "documentation": {}
     },
     {
@@ -186,18 +211,34 @@
     },
     {
         "label": "process_all",
-        "importPath": "ingestion.xbrl_parser",
-        "description": "ingestion.xbrl_parser",
+        "importPath": "processing.xbrl_parser",
+        "description": "processing.xbrl_parser",
         "isExtraImport": true,
-        "detail": "ingestion.xbrl_parser",
+        "detail": "processing.xbrl_parser",
         "documentation": {}
     },
     {
         "label": "process_all",
-        "importPath": "ingestion.xbrl_processor",
-        "description": "ingestion.xbrl_processor",
+        "importPath": "processing.xbrl_pre_processor",
+        "description": "processing.xbrl_pre_processor",
         "isExtraImport": true,
-        "detail": "ingestion.xbrl_processor",
+        "detail": "processing.xbrl_pre_processor",
+        "documentation": {}
+    },
+    {
+        "label": "process_all",
+        "importPath": "processing.processor",
+        "description": "processing.processor",
+        "isExtraImport": true,
+        "detail": "processing.processor",
+        "documentation": {}
+    },
+    {
+        "label": "stitch",
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "isExtraImport": true,
+        "detail": "processing.stitcher",
         "documentation": {}
     },
     {
@@ -322,7 +363,7 @@
         "kind": 2,
         "importPath": "ingestion.downloader",
         "description": "ingestion.downloader",
-        "peekOfCode": "def download(df: pd.DataFrame, output_dir: str, registry_df: pd.DataFrame = None, symbol: str = \"\") -> dict:\n    \"\"\"\n    Download all XBRL files in the filtered DataFrame.\n    - Tracks filename → link in manifest.csv to detect link changes across runs.\n    - If a file exists and its link matches the manifest → skip.\n    - If a file exists but the link differs → save as [!Duplicate]<filename> and warn.\n    Returns {\"saved\": [...], \"skipped\": [...], \"failed\": [...], \"duplicates\": [...]}.\n    \"\"\"\n    os.makedirs(output_dir, exist_ok=True)\n    if registry_df is not None:",
+        "peekOfCode": "def download(df: pd.DataFrame, output_dir: str, registry_df: pd.DataFrame = None, symbol: str = \"\") -> dict:\n    \"\"\"\n    Download all XBRL files in the filtered DataFrame.\n    XMLs are saved directly to raw/Raw XMLs/ — never to raw/ itself.\n    Skip rules (strict):\n      - File already exists in raw/Raw XMLs/ AND link matches manifest → skip\n      - File already exists in raw/Raw XMLs/ but link differs          → save as [!Duplicate] and warn\n      - File does not exist anywhere                                    → download\n    Returns {\"saved\": [...], \"skipped\": [...], \"failed\": [...], \"duplicates\": [...]}.\n    \"\"\"",
         "detail": "ingestion.downloader",
         "documentation": {}
     },
@@ -340,7 +381,16 @@
         "kind": 5,
         "importPath": "ingestion.downloader",
         "description": "ingestion.downloader",
-        "peekOfCode": "FILINGS_ROOT = os.path.expanduser(\"~/Documents/financials/XBRLs\")\ndef xbrl_output_dir(symbol: str) -> str:\n    \"\"\"Returns ~/Documents/financials/XBRLs/<symbol>/raw\"\"\"\n    return os.path.join(FILINGS_ROOT, symbol, \"raw\")\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}",
+        "peekOfCode": "FILINGS_ROOT = os.path.expanduser(\"~/Documents/financials/XBRLs\")\nRAW_XML_SUBDIR = \"Raw XMLs\"\ndef xbrl_output_dir(symbol: str) -> str:\n    \"\"\"Returns ~/Documents/financials/XBRLs/<symbol>/raw\"\"\"\n    return os.path.join(FILINGS_ROOT, symbol, \"raw\")\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "RAW_XML_SUBDIR",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "RAW_XML_SUBDIR = \"Raw XMLs\"\ndef xbrl_output_dir(symbol: str) -> str:\n    \"\"\"Returns ~/Documents/financials/XBRLs/<symbol>/raw\"\"\"\n    return os.path.join(FILINGS_ROOT, symbol, \"raw\")\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}",
         "detail": "ingestion.downloader",
         "documentation": {}
     },
@@ -349,7 +399,7 @@
         "kind": 5,
         "importPath": "ingestion.downloader",
         "description": "ingestion.downloader",
-        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}\nMANIFEST_FILE = \"manifest.csv\"\ndef _fetch_file(link: str, dest: str) -> bool:\n    r = requests.get(f\"{BSE_BASE}{link}\", headers=HEADERS, timeout=30)\n    if r.status_code == 200:",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) \"\n                  \"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36\",\n    \"Accept\": \"*/*\",\n    \"Referer\": f\"{BSE_BASE}/\",\n}\nMANIFEST_FILE = \"manifest.csv\"\n# Randomised delay between downloads: uniform [MIN, MAX] seconds\n_DELAY_MIN = 2.0\n_DELAY_MAX = 5.0",
         "detail": "ingestion.downloader",
         "documentation": {}
     },
@@ -358,7 +408,25 @@
         "kind": 5,
         "importPath": "ingestion.downloader",
         "description": "ingestion.downloader",
-        "peekOfCode": "MANIFEST_FILE = \"manifest.csv\"\ndef _fetch_file(link: str, dest: str) -> bool:\n    r = requests.get(f\"{BSE_BASE}{link}\", headers=HEADERS, timeout=30)\n    if r.status_code == 200:\n        with open(dest, \"wb\") as f:\n            f.write(r.content)\n        return True\n    return False\ndef _save_registry(registry_df: pd.DataFrame, output_dir: str, symbol: str) -> None:\n    \"\"\"Save the full XBRL registry for a scrip as a CSV mapping file.\"\"\"",
+        "peekOfCode": "MANIFEST_FILE = \"manifest.csv\"\n# Randomised delay between downloads: uniform [MIN, MAX] seconds\n_DELAY_MIN = 2.0\n_DELAY_MAX = 5.0\n# XBRL mandate: BSE required XBRL filings from July 1, 2017.\n# FY17 = Apr 2016–Mar 2017  → entirely pre-mandate\n# FY18 Q1 = Apr–Jun 2017    → pre-mandate (mandate kicks in Jul 2017)\n# FY18 Q2 onwards           → should have XBRL\n_XBRL_MANDATE_FY   = 18   # FY18\n_XBRL_MANDATE_QTR  = \"Q1\" # Q1 FY18 is still pre-mandate",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "_DELAY_MIN",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "_DELAY_MIN = 2.0\n_DELAY_MAX = 5.0\n# XBRL mandate: BSE required XBRL filings from July 1, 2017.\n# FY17 = Apr 2016–Mar 2017  → entirely pre-mandate\n# FY18 Q1 = Apr–Jun 2017    → pre-mandate (mandate kicks in Jul 2017)\n# FY18 Q2 onwards           → should have XBRL\n_XBRL_MANDATE_FY   = 18   # FY18\n_XBRL_MANDATE_QTR  = \"Q1\" # Q1 FY18 is still pre-mandate\ndef _no_xbrl_reason(item: str) -> str:\n    \"\"\"",
+        "detail": "ingestion.downloader",
+        "documentation": {}
+    },
+    {
+        "label": "_DELAY_MAX",
+        "kind": 5,
+        "importPath": "ingestion.downloader",
+        "description": "ingestion.downloader",
+        "peekOfCode": "_DELAY_MAX = 5.0\n# XBRL mandate: BSE required XBRL filings from July 1, 2017.\n# FY17 = Apr 2016–Mar 2017  → entirely pre-mandate\n# FY18 Q1 = Apr–Jun 2017    → pre-mandate (mandate kicks in Jul 2017)\n# FY18 Q2 onwards           → should have XBRL\n_XBRL_MANDATE_FY   = 18   # FY18\n_XBRL_MANDATE_QTR  = \"Q1\" # Q1 FY18 is still pre-mandate\ndef _no_xbrl_reason(item: str) -> str:\n    \"\"\"\n    Return a human-readable reason why an item has no XBRL link.",
         "detail": "ingestion.downloader",
         "documentation": {}
     },
@@ -417,75 +485,219 @@
         "documentation": {}
     },
     {
+        "label": "process_all",
+        "kind": 2,
+        "importPath": "processing.processor",
+        "description": "processing.processor",
+        "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Read every CSV from raw_dir/pre-processed/, apply all filters,\n    write results to raw_dir/processed/.\n    Returns list of output paths written.\n    \"\"\"\n    pre_dir  = os.path.join(raw_dir, PRE_PROCESSED_DIR)\n    out_dir  = os.path.join(raw_dir, PROCESSED_DIR)\n    os.makedirs(out_dir, exist_ok=True)\n    csv_files = sorted([",
+        "detail": "processing.processor",
+        "documentation": {}
+    },
+    {
+        "label": "PRE_PROCESSED_DIR",
+        "kind": 5,
+        "importPath": "processing.processor",
+        "description": "processing.processor",
+        "peekOfCode": "PRE_PROCESSED_DIR = \"pre-processed\"\nPROCESSED_DIR     = \"processed\"\n# ── Filters ───────────────────────────────────────────────────────────────────\ndef _filter_ar_periods(df: pd.DataFrame, fname: str) -> pd.DataFrame:\n    \"\"\"\n    Filter 1 — AR period filter.\n    For annual report files ('-AR-' in filename):\n      Drop rows where period_label is 'current_quarter' or starts with 'prior_bs'.\n    Quarterly files are returned unchanged.\n    \"\"\"",
+        "detail": "processing.processor",
+        "documentation": {}
+    },
+    {
+        "label": "_FILTERS",
+        "kind": 5,
+        "importPath": "processing.processor",
+        "description": "processing.processor",
+        "peekOfCode": "_FILTERS = [\n    _filter_ar_periods,\n    _tag_taxonomy,\n]\ndef _apply_filters(df: pd.DataFrame, fname: str) -> pd.DataFrame:\n    for f in _FILTERS:\n        df = f(df, fname)\n    return df\n# ── Batch processor ───────────────────────────────────────────────────────────\ndef process_all(raw_dir: str) -> list[str]:",
+        "detail": "processing.processor",
+        "documentation": {}
+    },
+    {
+        "label": "stitch",
+        "kind": 2,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "def stitch(raw_dir: str, symbol: str) -> list[str]:\n    \"\"\"\n    Concatenate, deduplicate, resolve canonical periods, and pivot processed\n    CSVs into 4 wide tables:\n        AR_Standalone | AR_Consolidated | QR_Standalone | QR_Consolidated\n    Rows = line items (elements), Columns = filing periods (one per filing).\n    Saves each to <symbol_dir>/<symbol>_<split>.csv.\n    Returns list of output paths written.\n    \"\"\"\n    processed_dir = os.path.join(raw_dir, PROCESSED_DIR)",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "PROCESSED_DIR",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "PROCESSED_DIR = \"processed\"\n_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_PLAIN_CTX",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_PLAIN_CTX = re.compile(r'^[A-Za-z]+[DI]$')\n_INDEX_COLS    = [\"scrip_code\", \"scope\", \"fy\", \"report_type\", \"period_label\"]\n_STMT_ORDER  = {\"IS\": 0, \"BS\": 1, \"CF\": 2}\n_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,\n    \"FinancingActivities\": 22, \"CashReconciliation\": 23,",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_GROUP_ORDER",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_GROUP_ORDER = {\n    \"Income\": 0, \"Expenses\": 1, \"ProfitCascade\": 2, \"OCI\": 3,\n    \"ShareCapital\": 4, \"EPS\": 5, \"Ratios\": 6,\n    \"NoncurrentAssets\": 10, \"CurrentAssets\": 11, \"Equity\": 12,\n    \"NoncurrentLiabilities\": 13, \"CurrentLiabilities\": 14,\n    \"OperatingActivities\": 20, \"InvestingActivities\": 21,\n    \"FinancingActivities\": 22, \"CashReconciliation\": 23,\n}\n_PERIOD_ORDER = {\n    \"full_year\": 0, \"ytd\": 1, \"current_quarter\": 2,",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_PERIOD_ORDER",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_PERIOD_ORDER = {\n    \"full_year\": 0, \"ytd\": 1, \"current_quarter\": 2,\n    \"current_bs\": 3, \"prior_bs_1\": 4, \"prior_bs_2\": 5,\n}\n_SCOPE_SHORT = {\"Standalone\": \"S\", \"Consolidated\": \"C\"}\n_QTR_ORDER = {\"AR\": 0, \"Q1\": 1, \"Q2\": 2, \"Q3\": 3, \"Q4\": 4}\n_QR_TYPES = {\"Q1\", \"Q2\", \"Q3\", \"Q4\"}\n# Canonical period_label to keep per (statement, filing-family)\n_CANONICAL = {\n    (\"IS\", \"AR\"): \"full_year\",",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_SCOPE_SHORT",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_SCOPE_SHORT = {\"Standalone\": \"S\", \"Consolidated\": \"C\"}\n_QTR_ORDER = {\"AR\": 0, \"Q1\": 1, \"Q2\": 2, \"Q3\": 3, \"Q4\": 4}\n_QR_TYPES = {\"Q1\", \"Q2\", \"Q3\", \"Q4\"}\n# Canonical period_label to keep per (statement, filing-family)\n_CANONICAL = {\n    (\"IS\", \"AR\"): \"full_year\",\n    (\"CF\", \"AR\"): \"full_year\",\n    (\"BS\", \"AR\"): \"current_bs\",\n    (\"IS\", \"QR\"): \"current_quarter\",\n    (\"CF\", \"QR\"): \"ytd\",",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_QTR_ORDER",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_QTR_ORDER = {\"AR\": 0, \"Q1\": 1, \"Q2\": 2, \"Q3\": 3, \"Q4\": 4}\n_QR_TYPES = {\"Q1\", \"Q2\", \"Q3\", \"Q4\"}\n# Canonical period_label to keep per (statement, filing-family)\n_CANONICAL = {\n    (\"IS\", \"AR\"): \"full_year\",\n    (\"CF\", \"AR\"): \"full_year\",\n    (\"BS\", \"AR\"): \"current_bs\",\n    (\"IS\", \"QR\"): \"current_quarter\",\n    (\"CF\", \"QR\"): \"ytd\",\n    (\"BS\", \"QR\"): \"current_bs\",",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_QR_TYPES",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_QR_TYPES = {\"Q1\", \"Q2\", \"Q3\", \"Q4\"}\n# Canonical period_label to keep per (statement, filing-family)\n_CANONICAL = {\n    (\"IS\", \"AR\"): \"full_year\",\n    (\"CF\", \"AR\"): \"full_year\",\n    (\"BS\", \"AR\"): \"current_bs\",\n    (\"IS\", \"QR\"): \"current_quarter\",\n    (\"CF\", \"QR\"): \"ytd\",\n    (\"BS\", \"QR\"): \"current_bs\",\n}",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_CANONICAL",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_CANONICAL = {\n    (\"IS\", \"AR\"): \"full_year\",\n    (\"CF\", \"AR\"): \"full_year\",\n    (\"BS\", \"AR\"): \"current_bs\",\n    (\"IS\", \"QR\"): \"current_quarter\",\n    (\"CF\", \"QR\"): \"ytd\",\n    (\"BS\", \"QR\"): \"current_bs\",\n}\n# ── Helpers ───────────────────────────────────────────────────────────────────\ndef _is_plain(ctx: str) -> bool:",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "_SPLITS",
+        "kind": 5,
+        "importPath": "processing.stitcher",
+        "description": "processing.stitcher",
+        "peekOfCode": "_SPLITS = {\n    \"AR_Standalone\":    {\"report_type\": \"AR\",  \"scope\": \"Standalone\"},\n    \"AR_Consolidated\":  {\"report_type\": \"AR\",  \"scope\": \"Consolidated\"},\n    \"QR_Standalone\":    {\"report_type\": \"QR\",  \"scope\": \"Standalone\"},\n    \"QR_Consolidated\":  {\"report_type\": \"QR\",  \"scope\": \"Consolidated\"},\n}\ndef _pivot(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Pivot long df → wide (elements × periods), ordered and metadata-tagged.\"\"\"\n    df = df.copy()\n    df[\"_col\"] = df.apply(_col_label, axis=1)",
+        "detail": "processing.stitcher",
+        "documentation": {}
+    },
+    {
+        "label": "lookup",
+        "kind": 2,
+        "importPath": "processing.taxonomy_map",
+        "description": "processing.taxonomy_map",
+        "peekOfCode": "def lookup(element: str) -> tuple[str, str, bool] | None:\n    \"\"\"\n    Returns (statement, group, is_subtotal) for a given element name.\n    Returns None if the element is not in the taxonomy map (metadata, RPT, segment, etc.).\n    \"\"\"\n    return TAXONOMY_MAP.get(element)\ndef classify_df(df) -> \"pd.DataFrame\":\n    \"\"\"\n    Add 'statement', 'group', 'is_subtotal' columns to a DataFrame that has an 'element' column.\n    Rows not in the taxonomy map get None for all three.",
+        "detail": "processing.taxonomy_map",
+        "documentation": {}
+    },
+    {
+        "label": "classify_df",
+        "kind": 2,
+        "importPath": "processing.taxonomy_map",
+        "description": "processing.taxonomy_map",
+        "peekOfCode": "def classify_df(df) -> \"pd.DataFrame\":\n    \"\"\"\n    Add 'statement', 'group', 'is_subtotal' columns to a DataFrame that has an 'element' column.\n    Rows not in the taxonomy map get None for all three.\n    \"\"\"\n    import pandas as pd\n    mapping = df[\"element\"].map(TAXONOMY_MAP)\n    df = df.copy()\n    df[\"statement\"]   = mapping.map(lambda x: x[0] if isinstance(x, tuple) else None)\n    df[\"group\"]       = mapping.map(lambda x: x[1] if isinstance(x, tuple) else None)",
+        "detail": "processing.taxonomy_map",
+        "documentation": {}
+    },
+    {
+        "label": "TAXONOMY_MAP",
+        "kind": 5,
+        "importPath": "processing.taxonomy_map",
+        "description": "processing.taxonomy_map",
+        "peekOfCode": "TAXONOMY_MAP = {\n    # ── INCOME STATEMENT ─────────────────────────────────────────────────────\n    # Income\n    \"RevenueFromOperations\":                                                        (\"IS\", \"Income\",        False),\n    \"OtherIncome\":                                                                  (\"IS\", \"Income\",        False),\n    \"Income\":                                                                       (\"IS\", \"Income\",        True),   # Total Income\n    # Expenses\n    \"CostOfMaterialsConsumed\":                                                      (\"IS\", \"Expenses\",      False),\n    \"PurchasesOfStockInTrade\":                                                      (\"IS\", \"Expenses\",      False),\n    \"ChangesInInventoriesOfFinishedGoodsWorkInProgressAndStockInTrade\":             (\"IS\", \"Expenses\",      False),",
+        "detail": "processing.taxonomy_map",
+        "documentation": {}
+    },
+    {
         "label": "parse_xbrl",
         "kind": 2,
-        "importPath": "ingestion.xbrl_parser",
-        "description": "ingestion.xbrl_parser",
+        "importPath": "processing.xbrl_parser",
+        "description": "processing.xbrl_parser",
         "peekOfCode": "def parse_xbrl(xml_path: str) -> pd.DataFrame:\n    \"\"\"\n    Parse a single XBRL XML file into a flat DataFrame.\n    Returns columns:\n        element, value, context_id, period_type, start_date, end_date, instant_date\n    \"\"\"\n    tree = ET.parse(xml_path)\n    root = tree.getroot()\n    contexts = _parse_contexts(root)\n    rows = []",
-        "detail": "ingestion.xbrl_parser",
+        "detail": "processing.xbrl_parser",
         "documentation": {}
     },
     {
         "label": "process_all",
         "kind": 2,
-        "importPath": "ingestion.xbrl_parser",
-        "description": "ingestion.xbrl_parser",
-        "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Parse all .xml files in raw_dir:\n      - Save a CSV with the same stem in raw_dir\n      - Move the XML into raw_dir/Raw XMLs/\n    Returns list of CSV paths written.\n    \"\"\"\n    xml_dest = os.path.join(raw_dir, RAW_XML_SUBDIR)\n    csv_dest = os.path.join(raw_dir, UNPROCESSED_DIR)\n    os.makedirs(xml_dest, exist_ok=True)",
-        "detail": "ingestion.xbrl_parser",
+        "importPath": "processing.xbrl_parser",
+        "description": "processing.xbrl_parser",
+        "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Parse all .xml files in raw_dir/Raw XMLs/:\n      - Skip if raw_dir/unprocessed/<stem>_unprocessed.csv already exists.\n      - Write parsed CSV to raw_dir/unprocessed/.\n      - XMLs stay in Raw XMLs/ permanently — nothing is moved.\n    Returns list of CSV paths written.\n    \"\"\"\n    xml_src  = os.path.join(raw_dir, RAW_XML_SUBDIR)\n    csv_dest = os.path.join(raw_dir, UNPROCESSED_DIR)",
+        "detail": "processing.xbrl_parser",
         "documentation": {}
     },
     {
         "label": "NS_XBRLDI",
         "kind": 5,
-        "importPath": "ingestion.xbrl_parser",
-        "description": "ingestion.xbrl_parser",
-        "peekOfCode": "NS_XBRLDI = \"http://xbrl.org/2006/xbrldi\"\nRAW_XML_SUBDIR  = \"Raw XMLs\"\nUNPROCESSED_DIR = \"unprocessed\"\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):",
-        "detail": "ingestion.xbrl_parser",
+        "importPath": "processing.xbrl_parser",
+        "description": "processing.xbrl_parser",
+        "peekOfCode": "NS_XBRLDI = \"http://xbrl.org/2006/xbrldi\"\nRAW_XML_SUBDIR  = \"Raw XMLs\"    # XMLs live here permanently\nUNPROCESSED_DIR = \"unprocessed\" # parsed CSVs go here\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):",
+        "detail": "processing.xbrl_parser",
         "documentation": {}
     },
     {
         "label": "UNPROCESSED_DIR",
         "kind": 5,
-        "importPath": "ingestion.xbrl_parser",
-        "description": "ingestion.xbrl_parser",
-        "peekOfCode": "UNPROCESSED_DIR = \"unprocessed\"\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):\n        cid    = ctx.get(\"id\")\n        period = ctx.find(f\"{{{NS_XBRLI}}}period\")",
-        "detail": "ingestion.xbrl_parser",
+        "importPath": "processing.xbrl_parser",
+        "description": "processing.xbrl_parser",
+        "peekOfCode": "UNPROCESSED_DIR = \"unprocessed\" # parsed CSVs go here\n# Context parsing\ndef _parse_contexts(root: ET.Element) -> dict:\n    \"\"\"\n    Returns a dict of context_id → {period_type, start_date, end_date, instant_date}.\n    \"\"\"\n    contexts = {}\n    for ctx in root.iter(f\"{{{NS_XBRLI}}}context\"):\n        cid    = ctx.get(\"id\")\n        period = ctx.find(f\"{{{NS_XBRLI}}}period\")",
+        "detail": "processing.xbrl_parser",
         "documentation": {}
     },
     {
         "label": "process_csv",
         "kind": 2,
-        "importPath": "ingestion.xbrl_processor",
-        "description": "ingestion.xbrl_processor",
+        "importPath": "processing.xbrl_pre_processor",
+        "description": "processing.xbrl_pre_processor",
         "peekOfCode": "def process_csv(csv_path: str, processed_dir: str) -> str:\n    \"\"\"\n    Process a single unprocessed CSV and write it to processed_dir.\n    Added columns (prepended):\n        scrip_code, report_type, scope, fy, period_label\n    Returns the output path.\n    \"\"\"\n    fname = os.path.basename(csv_path)\n    meta  = _parse_filename(fname)\n    df = pd.read_csv(csv_path)",
-        "detail": "ingestion.xbrl_processor",
+        "detail": "processing.xbrl_pre_processor",
         "documentation": {}
     },
     {
         "label": "process_all",
         "kind": 2,
-        "importPath": "ingestion.xbrl_processor",
-        "description": "ingestion.xbrl_processor",
+        "importPath": "processing.xbrl_pre_processor",
+        "description": "processing.xbrl_pre_processor",
         "peekOfCode": "def process_all(raw_dir: str) -> list[str]:\n    \"\"\"\n    Process all CSVs in raw_dir/unprocessed/ → raw_dir/processed/\n    Returns list of processed CSV paths written.\n    \"\"\"\n    unprocessed_dir = os.path.join(raw_dir, UNPROCESSED_DIR)\n    processed_dir   = os.path.join(raw_dir, PROCESSED_DIR)\n    os.makedirs(processed_dir, exist_ok=True)\n    csv_files = sorted([\n        f for f in os.listdir(unprocessed_dir)",
-        "detail": "ingestion.xbrl_processor",
+        "detail": "processing.xbrl_pre_processor",
         "documentation": {}
     },
     {
         "label": "UNPROCESSED_DIR",
         "kind": 5,
-        "importPath": "ingestion.xbrl_processor",
-        "description": "ingestion.xbrl_processor",
+        "importPath": "processing.xbrl_pre_processor",
+        "description": "processing.xbrl_pre_processor",
         "peekOfCode": "UNPROCESSED_DIR = \"unprocessed\"\n# Filename parsing\n_SCOPE_MAP = {\"S\": \"Standalone\", \"C\": \"Consolidated\"}\ndef _parse_filename(fname: str) -> dict:\n    \"\"\"\n    '500325-AR-S-FY26_unprocessed.csv'  → {scrip_code, report_type:'AR', scope:'Standalone', fy:'FY26'}\n    '500325-Q4-C-FY25_unprocessed.csv'  → {scrip_code, report_type:'Q4', scope:'Consolidated', fy:'FY25'}\n    \"\"\"\n    stem  = os.path.splitext(fname)[0]                  # strip .csv\n    stem  = stem.removesuffix(\"_unprocessed\")           # strip suffix",
-        "detail": "ingestion.xbrl_processor",
+        "detail": "processing.xbrl_pre_processor",
         "documentation": {}
     },
     {
         "label": "_SCOPE_MAP",
         "kind": 5,
-        "importPath": "ingestion.xbrl_processor",
-        "description": "ingestion.xbrl_processor",
+        "importPath": "processing.xbrl_pre_processor",
+        "description": "processing.xbrl_pre_processor",
         "peekOfCode": "_SCOPE_MAP = {\"S\": \"Standalone\", \"C\": \"Consolidated\"}\ndef _parse_filename(fname: str) -> dict:\n    \"\"\"\n    '500325-AR-S-FY26_unprocessed.csv'  → {scrip_code, report_type:'AR', scope:'Standalone', fy:'FY26'}\n    '500325-Q4-C-FY25_unprocessed.csv'  → {scrip_code, report_type:'Q4', scope:'Consolidated', fy:'FY25'}\n    \"\"\"\n    stem  = os.path.splitext(fname)[0]                  # strip .csv\n    stem  = stem.removesuffix(\"_unprocessed\")           # strip suffix\n    parts = stem.split(\"-\")\n    if len(parts) < 4:",
-        "detail": "ingestion.xbrl_processor",
+        "detail": "processing.xbrl_pre_processor",
         "documentation": {}
     },
     {

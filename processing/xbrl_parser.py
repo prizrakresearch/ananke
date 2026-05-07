@@ -1,25 +1,25 @@
 """
 xbrl_parser.py — parses BSE XBRL (.xml) files into flat CSVs.
 
-For each XML in raw/:
-  - Extracts every data element with its context (period dates, duration/instant)
-  - Saves a CSV alongside in raw/
-  - Moves the XML into raw/Raw XMLs/
+Reads from:  raw/Raw XMLs/           (XMLs land here directly from downloader)
+Writes to:   raw/unprocessed/        (<stem>_unprocessed.csv)
+
+Skip rule: if the output CSV already exists in raw/unprocessed/, the XML is
+skipped entirely — no re-parsing.
 
 Output CSV columns:
     element | value | context_id | period_type | start_date | end_date | instant_date
 """
 
 import os
-import shutil
 import xml.etree.ElementTree as ET
 import pandas as pd
 
 NS_XBRLI  = "http://www.xbrl.org/2003/instance"
 NS_XBRLDI = "http://xbrl.org/2006/xbrldi"
 
-RAW_XML_SUBDIR  = "Raw XMLs"
-UNPROCESSED_DIR = "unprocessed"
+RAW_XML_SUBDIR  = "Raw XMLs"    # XMLs live here permanently
+UNPROCESSED_DIR = "unprocessed" # parsed CSVs go here
 
 
 # Context parsing
@@ -93,42 +93,43 @@ def parse_xbrl(xml_path: str) -> pd.DataFrame:
 
 def process_all(raw_dir: str) -> list[str]:
     """
-    Parse all .xml files in raw_dir:
-      - Save a CSV with the same stem in raw_dir
-      - Move the XML into raw_dir/Raw XMLs/
+    Parse all .xml files in raw_dir/Raw XMLs/:
+      - Skip if raw_dir/unprocessed/<stem>_unprocessed.csv already exists.
+      - Write parsed CSV to raw_dir/unprocessed/.
+      - XMLs stay in Raw XMLs/ permanently — nothing is moved.
 
     Returns list of CSV paths written.
     """
-    xml_dest = os.path.join(raw_dir, RAW_XML_SUBDIR)
+    xml_src  = os.path.join(raw_dir, RAW_XML_SUBDIR)
     csv_dest = os.path.join(raw_dir, UNPROCESSED_DIR)
-    os.makedirs(xml_dest, exist_ok=True)
+    os.makedirs(xml_src,  exist_ok=True)
     os.makedirs(csv_dest, exist_ok=True)
 
     xml_files = [
-        f for f in os.listdir(raw_dir)
+        f for f in os.listdir(xml_src)
         if f.endswith(".xml") and not f.startswith("[!Duplicate]")
     ]
 
     if not xml_files:
-        print("  No XML files found to parse.")
+        print("  No XML files found in Raw XMLs/ to parse.")
         return []
 
     written = []
     for fname in sorted(xml_files):
-        xml_path = os.path.join(raw_dir, fname)
+        xml_path = os.path.join(xml_src, fname)
         stem     = os.path.splitext(fname)[0]
         csv_path = os.path.join(csv_dest, f"{stem}_unprocessed.csv")
+
+        if os.path.exists(csv_path):
+            print(f"  [skip]   {fname}  (unprocessed CSV exists)")
+            continue
 
         print(f"  [parse]  {fname}")
         try:
             df = parse_xbrl(xml_path)
             df.to_csv(csv_path, index=False)
-            print(f"           → {csv_path}  ({len(df)} rows)")
+            print(f"           → {len(df)} rows  →  unprocessed/{os.path.basename(csv_path)}")
             written.append(csv_path)
-
-            # Move XML into Raw XMLs/
-            shutil.move(xml_path, os.path.join(xml_dest, fname))
-            print(f"           → moved to Raw XMLs/")
         except Exception as e:
             print(f"           → ERROR: {e}")
 

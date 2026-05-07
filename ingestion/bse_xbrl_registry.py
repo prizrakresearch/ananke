@@ -92,8 +92,9 @@ def fetch_registry(company_code):
         else:
             UID = f"{company_code}-UK-{report_scope[:1].upper()}-{fy}"
         
-        # Link Collapsing into single item
-        link = row.get("stand_xbrl_link") or row.get("conso_xbrl_link")
+        # Link: prefer standalone, fall back to consolidated, empty string if neither
+        # Empty string instead of None so pandas doesn't silently convert to float NaN
+        link = row.get("stand_xbrl_link") or row.get("conso_xbrl_link") or ""
 
         # Final Output
         processed.append({

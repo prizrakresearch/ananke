@@ -22,7 +22,7 @@ import os
 import re
 import pandas as pd
 
-PROCESSED_DIR   = "processed"
+PROCESSED_DIR   = "pre-processed"
 UNPROCESSED_DIR = "unprocessed"
 
 
@@ -202,7 +202,14 @@ def process_all(raw_dir: str) -> list[str]:
 
     written = []
     for fname in csv_files:
-        in_path = os.path.join(unprocessed_dir, fname)
+        in_path  = os.path.join(unprocessed_dir, fname)
+        out_fname = os.path.splitext(fname)[0].removesuffix("_unprocessed") + "_processed.csv"
+        out_path  = os.path.join(processed_dir, out_fname)
+
+        if os.path.exists(out_path):
+            print(f"  [skip]     {fname}  (pre-processed CSV exists)")
+            continue
+
         print(f"  [process]  {fname}")
         try:
             out_path = process_csv(in_path, processed_dir)

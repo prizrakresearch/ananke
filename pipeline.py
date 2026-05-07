@@ -11,8 +11,10 @@ from ingestion.input import parse_args
 from ingestion.bse_xbrl_registry import fetch_registry
 from ingestion.registry_filter import apply_filters
 from ingestion.downloader import download, xbrl_output_dir, print_summary
-from ingestion.xbrl_parser import process_all as parse_all
-from ingestion.xbrl_processor import process_all as processor_all
+from processing.xbrl_parser import process_all as parse_all
+from processing.xbrl_pre_processor import process_all as processor_all
+from processing.processor import process_all as filter_all
+from processing.stitcher import stitch
 
 
 def run(argv=None):
@@ -48,7 +50,7 @@ def run(argv=None):
     # 5. Summary
     print_summary(result, cfg.symbol, out_dir)
 
-    # 6. Parse any XMLs sitting in raw/ → CSVs in unprocessed/
+    # 6. Parse any XMLs in raw/Raw XMLs/ → CSVs in unprocessed/
     print("Parsing XMLs...\n")
     parse_all(out_dir)
     print()
@@ -56,6 +58,16 @@ def run(argv=None):
     # 7. Process unprocessed/ CSVs → tagged CSVs in processed/
     print("Processing CSVs...\n")
     processor_all(out_dir)
+    print()
+
+    # 8. Apply filters → processed/
+    print("Filtering CSVs...\n")
+    filter_all(out_dir)
+    print()
+
+    # 9. Stitch all processed CSVs → <symbol>_stitched.csv
+    print("Stitching...\n")
+    stitch(out_dir, cfg.symbol)
     print()
 
 
