@@ -81,6 +81,8 @@ oracle/
 
 **Requirements:** Python 3.11+
 
+> **Output directory** — by default all downloads and outputs go to `~/Documents/financials/XBRLs/`. To use a different path, set the `ORACLE_OUTPUT_DIR` environment variable before running (see `.env.example`).
+
 ```bash
 # Clone and enter the repo
 git clone <repo-url>

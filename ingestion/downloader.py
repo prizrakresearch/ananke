@@ -15,7 +15,10 @@ import pandas as pd
 import requests
 
 BSE_BASE     = "https://www.bseindia.com"
-FILINGS_ROOT = os.path.expanduser("~/Documents/financials/XBRLs")
+FILINGS_ROOT = os.environ.get(
+    "ORACLE_OUTPUT_DIR",
+    os.path.expanduser("~/Documents/financials/XBRLs"),
+)
 
 RAW_XML_SUBDIR = "Raw XMLs"
 
