@@ -16,7 +16,7 @@ import requests
 
 BSE_BASE     = "https://www.bseindia.com"
 FILINGS_ROOT = os.environ.get(
-    "ORACLE_OUTPUT_DIR",
+    "ANANKE_OUTPUT_DIR",
     os.path.expanduser("~/Documents/financials/XBRLs"),
 )
 

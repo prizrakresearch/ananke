@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# firstrun.sh — one-time setup for Oracle on Mac / Linux
+# firstrun.sh — one-time setup for Ananke on Mac / Linux
 # Run once after cloning: bash firstrun.sh
 set -euo pipefail
 
-ORACLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ANANKE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOCS_BASE="$HOME/Documents/financials"
 
 echo ""
 echo "┌─────────────────────────────────────────┐"
-echo "│          Oracle — First Run Setup        │"
+echo "│          Ananke — First Run Setup        │"
 echo "└─────────────────────────────────────────┘"
 echo ""
 
@@ -35,27 +35,27 @@ PY_MAJOR=$("$PYTHON" -c "import sys; print(sys.version_info.major)")
 PY_MINOR=$("$PYTHON" -c "import sys; print(sys.version_info.minor)")
 
 if [ "$PY_MAJOR" -lt 3 ] || { [ "$PY_MAJOR" -eq 3 ] && [ "$PY_MINOR" -lt 11 ]; }; then
-    echo "  ✗ Python $PY_VERSION found — Oracle requires Python 3.11+."
+    echo "  ✗ Python $PY_VERSION found — Ananke requires Python 3.11+."
     exit 1
 fi
 echo "  ✓ Python $PY_VERSION"
 echo ""
 
-# ── 3. Create oracle virtual environment ────────────────────────────────────
-ORACLE_VENV="$ORACLE_DIR/.venv"
-echo "▸ Creating oracle virtual environment at .venv/ ..."
-if [ -d "$ORACLE_VENV" ]; then
+# ── 3. Create ananke virtual environment ────────────────────────────────────
+ANANKE_VENV="$ANANKE_DIR/.venv"
+echo "▸ Creating ananke virtual environment at .venv/ ..."
+if [ -d "$ANANKE_VENV" ]; then
     echo "  ↩  .venv/ already exists — skipping creation"
 else
-    "$PYTHON" -m venv "$ORACLE_VENV"
-    echo "  ✓ Created $ORACLE_VENV"
+    "$PYTHON" -m venv "$ANANKE_VENV"
+    echo "  ✓ Created $ANANKE_VENV"
 fi
 echo ""
 
-# ── 4. Install oracle dependencies ──────────────────────────────────────────
-echo "▸ Installing oracle dependencies ..."
-"$ORACLE_VENV/bin/pip" install --quiet --upgrade pip
-"$ORACLE_VENV/bin/pip" install --quiet -r "$ORACLE_DIR/requirements.txt"
+# ── 4. Install ananke dependencies ──────────────────────────────────────────
+echo "▸ Installing ananke dependencies ..."
+"$ANANKE_VENV/bin/pip" install --quiet --upgrade pip
+"$ANANKE_VENV/bin/pip" install --quiet -r "$ANANKE_DIR/requirements.txt"
 echo "  ✓ Dependencies installed"
 echo ""
 

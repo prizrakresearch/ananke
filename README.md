@@ -7,12 +7,12 @@ Structured financial data for Indian listed companies exists — BSE publishes X
 
 The data is public. The barrier is entirely one of tooling.
 
-Oracle removes that barrier. It is a fully automated pipeline that pulls XBRL filings directly from BSE at no cost, parses and normalizes them against the Ind-AS taxonomy, and produces analysis-ready financial statement tables with complete provenance back to the source filing.
+Ananke removes that barrier. It is a fully automated pipeline that pulls XBRL filings directly from BSE at no cost, parses and normalizes them against the Ind-AS taxonomy, and produces analysis-ready financial statement tables with complete provenance back to the source filing.
 
 ---
 
-# Oracle V0.2
-Oracle is a financial statement extraction pipeline that resolves a listed Indian company into its complete historical filing registry, downloads the underlying XBRL artifacts directly from BSE, parses and normalizes the filings into structured financial statement tables, and stitches them into analysis-ready wide-format datasets.
+# Ananke V0.2
+Ananke is a financial statement extraction pipeline that resolves a listed Indian company into its complete historical filing registry, downloads the underlying XBRL artifacts directly from BSE, parses and normalizes the filings into structured financial statement tables, and stitches them into analysis-ready wide-format datasets.
 
 ###### The system is designed around three principles:
 - deterministic reconstruction of reported financials directly from exchange filings
@@ -27,13 +27,13 @@ This allows analysts to:
 - audit unexpected outputs or unmapped elements
 - debug filing-level inconsistencies introduced by exchange data
 
-Every output produced by Oracle is traceable back to:
+Every output produced by Ananke is traceable back to:
 - the original BSE registry entry
 - the downloaded XBRL artifact
 - the parsed XBRL element
 - the transformation stage that produced the final value
 
-Rather than treating the pipeline as a black-box extractor, Oracle preserves a fully inspectable transformation chain from raw XML → parsed rows → tagged financial elements → final structured statements.
+Rather than treating the pipeline as a black-box extractor, Ananke preserves a fully inspectable transformation chain from raw XML → parsed rows → tagged financial elements → final structured statements.
 
 The pipeline currently supports:
 - annual filings
@@ -56,7 +56,7 @@ V0.2 replaces the entire extraction layer with BSE's XBRL registry. The data is 
 ## Project Structure
 
 ```
-oracle/
+ananke/
 ├── pipeline.py                     # top-level orchestrator
 ├── bse_securities_master.py        # download master list of BSE securities
 ├── artifacts/
@@ -81,12 +81,12 @@ oracle/
 
 **Requirements:** Python 3.11+
 
-> **Output directory** — by default all downloads and outputs go to `~/Documents/financials/XBRLs/`. To use a different path, set the `ORACLE_OUTPUT_DIR` environment variable before running (see `.env.example`).
+> **Output directory** — by default all downloads and outputs go to `~/Documents/financials/XBRLs/`. To use a different path, set the `ANANKE_OUTPUT_DIR` environment variable before running (see `.env.example`).
 
 ```bash
 # Clone and enter the repo
 git clone <repo-url>
-cd oracle
+cd ananke
 
 # Run the first-time setup script
 # Mac / Linux:
@@ -279,7 +279,7 @@ The taxonomy map covers the Ind-AS XBRL element namespace only. Companies that h
 `processing/taxonomy_map.py` is a hand-curated mapping of XBRL elements to statement sections and display labels. Elements introduced by new taxonomy versions or used by specific sectors (banking, insurance, NBFCs) may not yet be mapped and will appear in the **Other (Unmapped)** catch-all row. Add recurring unmapped elements to `taxonomy_map.py` for explicit classification.
 
 **BSE only**
-Oracle fetches data exclusively from BSE's XBRL registry. NSE is not supported. For companies cross-listed on both exchanges the underlying financials are identical; only the filing metadata differs.
+Ananke fetches data exclusively from BSE's XBRL registry. NSE is not supported. For companies cross-listed on both exchanges the underlying financials are identical; only the filing metadata differs.
 
 ---
 
@@ -296,7 +296,7 @@ The Ind-AS taxonomy replaced the IGAAP taxonomy in step with India's convergence
 - The AS (old GAAP) taxonomy continued to be updated in parallel for companies not yet subject to Ind-AS; both taxonomies were active concurrently during the transition period
 
 **July 2017 — XBRL mandated on BSE for quarterly/annual results (LODR Reg 33)**
-BSE began requiring XBRL-tagged financial results under LODR Regulation 33 from this point. Oracle's downloader treats FY18 Q1 and earlier as pre-mandate and skips them accordingly.
+BSE began requiring XBRL-tagged financial results under LODR Regulation 33 from this point. Ananke's downloader treats FY18 Q1 and earlier as pre-mandate and skips them accordingly.
 
 **~2021 onwards — CF statements become consistently present**
 Prior to roughly 2021, Cash Flow Statement data is absent or inconsistent in XBRL filings for several reasons:

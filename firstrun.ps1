@@ -1,16 +1,16 @@
-# firstrun.ps1 — one-time setup for Oracle on Windows
+# firstrun.ps1 — one-time setup for Ananke on Windows
 # Run once after cloning: .\firstrun.ps1
 # If execution policy blocks it: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 #Requires -Version 5.1
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$OracleDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$AnankeDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $DocsBase  = Join-Path $HOME "Documents\financials"
 
 Write-Host ""
 Write-Host "+------------------------------------------+"
-Write-Host "|        Oracle - First Run Setup          |"
+Write-Host "|        Ananke - First Run Setup          |"
 Write-Host "+------------------------------------------+"
 Write-Host ""
 
@@ -42,28 +42,28 @@ $PyMajor   = [int](& $PyExe -c "import sys; print(sys.version_info.major)")
 $PyMinor   = [int](& $PyExe -c "import sys; print(sys.version_info.minor)")
 
 if ($PyMajor -lt 3 -or ($PyMajor -eq 3 -and $PyMinor -lt 11)) {
-    Write-Host "  FAIL: Python $PyVersion found - Oracle requires Python 3.11+."
+    Write-Host "  FAIL: Python $PyVersion found - Ananke requires Python 3.11+."
     exit 1
 }
 Write-Host "  OK Python $PyVersion"
 Write-Host ""
 
-# 3. Create oracle virtual environment
-$OracleVenv = Join-Path $OracleDir ".venv"
-Write-Host "# Creating oracle virtual environment at .venv\ ..."
-if (Test-Path $OracleVenv) {
+# 3. Create ananke virtual environment
+$AnankeVenv = Join-Path $AnankeDir ".venv"
+Write-Host "# Creating ananke virtual environment at .venv\ ..."
+if (Test-Path $AnankeVenv) {
     Write-Host "  -> .venv\ already exists - skipping creation"
 } else {
-    & $PyExe -m venv $OracleVenv
-    Write-Host "  OK Created $OracleVenv"
+    & $PyExe -m venv $AnankeVenv
+    Write-Host "  OK Created $AnankeVenv"
 }
 Write-Host ""
 
-# 4. Install oracle dependencies
-Write-Host "# Installing oracle dependencies ..."
-$Pip = Join-Path $OracleVenv "Scripts\pip.exe"
+# 4. Install ananke dependencies
+Write-Host "# Installing ananke dependencies ..."
+$Pip = Join-Path $AnankeVenv "Scripts\pip.exe"
 & $Pip install --quiet --upgrade pip
-& $Pip install --quiet -r (Join-Path $OracleDir "requirements.txt")
+& $Pip install --quiet -r (Join-Path $AnankeDir "requirements.txt")
 Write-Host "  OK Dependencies installed"
 Write-Host ""
 
